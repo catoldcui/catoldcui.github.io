@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weavewhile: Idle Weaving</title>
+<meta name="description" content="A calm idle game about a loom, a workshop and one large piece of work. The loom keeps weaving while you're away. Free, no ads, no in-app purchases.">
+<link rel="canonical" href="https://catoldcui.github.io/weavewhile/game/">
+<meta name="theme-color" content="#2d241e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weavewhile">
+<meta property="og:description" content="The loom keeps weaving while you're away.">
+<meta property="og:url" content="https://catoldcui.github.io/weavewhile/game/">
+<meta property="og:image" content="https://catoldcui.github.io/weavewhile/game/img/icon.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--deep:#1e1713;--bg:#2d241e;--panel:#3e2e24;--wood:#8a623e;--wood-dk:#6e4a30;--cream:#efe6d2;--muted:#cdc2ac;--gold:#d49e2a;--indigo:#2a3e78;--madder:#b0322c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;overflow-x:hidden;color:var(--cream);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;background:var(--bg)}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:560px;pointer-events:none;opacity:.22;background:
+repeating-linear-gradient(45deg,#eddbb7 0 6px,#c64938 6px 12px);
+-webkit-mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%)}
+.beam{position:relative;height:14px;background:linear-gradient(180deg,#a87a4c,var(--wood) 40%,var(--wood-dk));box-shadow:0 3px 0 var(--deep)}
+main,footer{position:relative;max-width:64rem;margin:0 auto;padding:0 1.1rem}
+a{color:var(--gold)}
+a:focus-visible,.shots:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:6px}
+.hero{text-align:center;padding-top:2.4rem}
+h1{margin:0;font-size:clamp(2.8rem,12vw,4.6rem);line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--cream);text-shadow:4px 4px 0 var(--deep),0 0 24px #1e171399}
+.sub{margin:.9rem 0 0;font-size:1.3rem;font-weight:700;letter-spacing:.01em;color:var(--cream);text-shadow:2px 2px 0 var(--deep)}
+.get{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem 1.1rem;max-width:36rem;margin:1.5rem auto 0;padding:1rem 1.2rem;border:2px solid var(--wood);border-radius:14px;background:#1e1713e6;box-shadow:0 6px 0 #1e171380}
+.icon{width:88px;height:88px;border-radius:22.37%;box-shadow:0 4px 14px #0008;image-rendering:pixelated}
+.get-text{text-align:left;line-height:1.35}
+.get-text strong{display:block}
+.get-text span{color:var(--muted);font-size:.92rem}
+.soon{display:inline-block;min-height:48px;padding:.75rem 1.4rem;border-radius:10px;border:2px solid var(--gold);color:var(--gold);font-weight:800;line-height:1.3}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,250px);gap:14px;margin:2.2rem -1.1rem 0;padding:.4rem 1.1rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.1rem}
+.shots figure{margin:0;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;border:3px solid var(--wood);box-shadow:0 10px 26px #000a}
+.about{max-width:42rem;margin:1.6rem auto 0}
+.about h2{margin:0 0 .4rem;font-size:1.25rem;color:var(--gold)}
+.about p{margin:.6rem 0}
+.about ul{margin:.6rem 0;padding-left:1.2rem}
+.about li{margin:.35rem 0}
+.about li::marker{color:var(--gold)}
+.free{margin-top:1.1rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:#d49e2a1f;border-radius:0 10px 10px 0;font-weight:700}
+.links{max-width:42rem;margin:2rem auto 0;padding-top:1.3rem;border-top:1px solid #8a623e80;display:grid;gap:1.1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.links h2{margin:0 0 .3rem;font-size:1rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.links ul{list-style:none;margin:0;padding:0}
+.links li{margin:.1rem 0}
+.links a{display:inline-block;padding:.35rem 0;word-break:break-all}
+footer{padding-top:2rem;padding-bottom:3rem;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center}
+footer p{margin:.4rem auto;max-width:42rem}
+@media(min-width:900px){
+.hero{padding-top:3.4rem}
+.sub{font-size:1.55rem}
+.shots{grid-auto-columns:1fr;overflow:visible;margin:2.6rem 0 0;padding:.4rem 0 1rem;max-width:62rem;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<main>
+<header class="hero">
+<h1>Weavewhile</h1>
+<p class="sub">The loom keeps weaving while you're away.</p>
+<div class="get">
+<img class="icon" src="img/icon.jpg" width="256" height="256" alt="Weavewhile app icon">
+<div class="get-text"><strong>Weavewhile</strong><span>For iPhone</span></div>
+<span class="soon">Coming soon to the App Store</span>
+</div>
+</header>
+
+<section class="shots" tabindex="0" aria-label="Weavewhile screenshots">
+<figure><img src="img/shot-loom.jpg" width="560" height="1213" alt="The loom weaves a bolt of cloth row by row" loading="lazy"></figure>
+<figure><img src="img/shot-next.jpg" width="560" height="1213" alt="Weave next: choose the width, motif and dyes of the next bolt" loading="lazy"></figure>
+<figure><img src="img/shot-workshop.jpg" width="560" height="1213" alt="The workshop: cut each bolt into cushions, tote bags and more" loading="lazy"></figure>
+<figure><img src="img/shot-masterpiece.jpg" width="560" height="1213" alt="Mill 1: masterpiece complete" loading="lazy"></figure>
+</section>
+
+<section class="about">
+<h2>A loom, a workshop and one large piece of work.</h2>
+<p>A wooden loom weaves bolt after bolt of cloth, row by row, and it keeps weaving while you're away. Come back, cut the cloth into banners, scarves and coats, fill the catalog, and work toward the masterpiece.</p>
+<ul>
+<li><strong>Weave.</strong> Choose what goes on the loom next: how wide, which motif (twill, diamond, key fret, rosette and more) and which dyes. Every bolt is drawn cell by cell from the pattern you choose.</li>
+<li><strong>Cut.</strong> In the workshop, cut finished cloth into banners, scarves, cushions, tote bags, coats and rugs. A cut can't be undone, so plan what each bolt is for.</li>
+<li><strong>Fill the catalog.</strong> Every item you cut takes its place in the catalog. Fill enough of every page and the masterpiece opens: a large tapestry made from bolts you choose.</li>
+<li><strong>Three mills, one wall.</strong> When a masterpiece is done, move to the next mill and start over, until three masterpieces hang side by side on the wall. It has an ending.</li>
+<li><strong>At your own pace.</strong> Check in for a minute or stay for an hour. A pixel-art loom, original music and sound effects, and eight languages.</li>
+</ul>
+<p class="free">Free, with no ads and no in-app purchases.</p>
+</section>
+
+<nav class="links" aria-label="Links">
+<div>
+<h2>Weavewhile</h2>
+<ul>
+<li><a href="../privacy-en.html">Privacy Policy</a></li>
+<li><a href="../terms-en.html">Terms of Use</a></li>
+<li><a href="../index.html">Support</a></li>
+</ul>
+</div>
+<div>
+<h2>Contact</h2>
+<ul>
+<li><a href="mailto:catoldinc26@gmail.com">catoldinc26@gmail.com</a></li>
+</ul>
+</div>
+</nav>
+</main>
+<footer>
+<p>Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+</footer>
+</body>
+</html>
