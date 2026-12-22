@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crash Shot: Stunt Director</title>
-<meta name="description" content="Plan the crash, never touch the wheel. A physics puzzle on a movie set for iPhone and iPad: place the props, call Action and see how far one bump goes.">
+<meta name="description" content="Plan the crash, never touch the wheel. A physics puzzle on a movie set for iPhone, iPad and Android: place the props, call Action and see how far one bump goes.">
 <link rel="canonical" href="https://catoldcui.github.io/crashshot/game/">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffbf1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crash Shot: Stunt Director">
-<meta property="og:description" content="Plan the crash. Never touch the wheel. For iPhone and iPad.">
+<meta property="og:description" content="Plan the crash. Never touch the wheel. For iPhone, iPad and Android.">
 <meta property="og:url" content="https://catoldcui.github.io/crashshot/game/">
 <meta property="og:image" content="https://catoldcui.github.io/crashshot/game/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -40,6 +40,8 @@ a:focus-visible,button:focus-visible,.row:focus-visible{outline:3px solid #fff;o
 .dark .lead{color:var(--soft)}
 .btn{display:inline-block;padding:.95rem 1.5rem;border-radius:16px;background:var(--ink);color:#fff;font-weight:900;font-size:1.08rem;line-height:1.3;text-decoration:none;box-shadow:0 5px 0 #0004}
 .btn:hover{background:#3a3747}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.btns .btn{min-width:min(19rem,100%);text-align:center}
 
 /* opening: title card, road, trailer */
 .open{display:grid;background:var(--gold)}
@@ -100,7 +102,7 @@ h1 span+span{color:var(--gold);font-size:.84em}
 .facts p{margin-top:.2rem}
 
 .end{background:var(--gold);text-align:center}
-.end .btn{margin-top:1.4rem}
+.end .btns{margin-top:1.4rem}
 footer{background:var(--night);color:var(--soft);padding:2.4rem var(--side) 3rem;font-size:.95rem}
 footer ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}
 footer li a{display:inline-block;padding:.6rem 0}
@@ -123,6 +125,7 @@ footer p{margin-top:1rem;font-size:.84rem;line-height:1.55;max-width:52rem}
 @media(min-width:900px){
 .open{display:block;position:relative}
 .card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:500px;margin:0 calc(var(--side) + 380px) 0 var(--side);padding:1.8rem 0 1.8rem 8px;text-align:left}
+.card .btns{align-self:stretch;justify-content:flex-start}
 .logo{width:150px;margin:0 0 .4rem}
 h1{font-size:clamp(3.6rem,7.2vw,5.2rem)}
 .tag{font-size:1.5rem;margin:1.2rem 0 1.4rem}
@@ -145,9 +148,11 @@ h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
 <div class="card">
 <div class="brand"><img class="logo" src="img/logo.webp" width="535" height="560" alt=""><h1><span>Crash Shot</span> <span>Stunt Director</span></h1></div>
 <p class="tag"><span>Plan the crash.</span> <span>Never touch the wheel.</span></p>
+<div class="btns">
 <a class="btn" href="https://apps.apple.com/app/id6848912444" rel="noopener">Crash Shot on the App Store</a>
-<p class="fine">For iPhone and iPad, iOS 16 or later</p>
-<p class="fine">Android version coming soon</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.catold.game.crashshot" rel="noopener">Crash Shot on Google Play</a>
+</div>
+<p class="fine">iPhone and iPad: iOS 16 or later<br>Android: Android 7.0 or later</p>
 </div>
 <div class="road"><img src="img/pileup.webp" width="2400" height="400" alt="Seen from above: a red sports car flies off a ramp toward a pile-up around a crashed tanker truck"></div>
 <div class="trailer"><div class="phone"><div class="clip"><video src="video/trailer.mp4" poster="img/trailer.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Gameplay: a light tower, a storefront, a gas station, a train and a parking lot all get wrecked, 16 seconds, no sound"></video></div></div></div>
@@ -225,8 +230,10 @@ h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
 
 <section class="band end">
 <h2>The director wants one more take</h2>
+<div class="btns">
 <a class="btn" href="https://apps.apple.com/app/id6848912444" rel="noopener">Crash Shot on the App Store</a>
-<p class="fine">Android version coming soon</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.catold.game.crashshot" rel="noopener">Crash Shot on Google Play</a>
+</div>
 </section>
 </main>
 
@@ -237,7 +244,7 @@ h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
 <li><a href="../terms-en.html">Terms of Use</a></li>
 <li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
 </ul>
-<p>© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+<p>© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and Android are trademarks of Google LLC.</p>
 </footer>
 
 <script>
