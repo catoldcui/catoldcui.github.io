@@ -92,6 +92,9 @@ h1 span+span{color:var(--gold);font-size:.84em}
 .frame img{width:100%;border-radius:6px}
 .film h3{margin:.8rem .5rem .15rem;font-size:1.08rem;color:var(--gold)}
 .film p{margin:0 .5rem;font-size:.95rem;line-height:1.4;color:var(--soft)}
+.movie{margin-top:2rem;color:var(--gold)}
+.movie+.film{margin-top:.8rem}
+.film.two{grid-template-columns:1fr;margin-top:2.6rem}
 
 .facts{display:grid;gap:1.5rem 3rem;margin-top:1.8rem}
 .facts p{margin-top:.2rem}
@@ -107,10 +110,11 @@ footer p{margin-top:1rem;font-size:.84rem;line-height:1.55;max-width:52rem}
 .steps{grid-template-columns:repeat(3,1fr);gap:1.6rem}
 .props{grid-template-columns:1fr 1fr;gap:1.8rem 2.4rem}
 .facts{grid-template-columns:1fr 1fr}
+.film.two{grid-template-columns:1fr 1fr}
 }
 @media(min-width:820px){
 .row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:2rem;margin-inline:0;padding-inline:0;overflow:visible}
-.props{grid-template-columns:repeat(3,1fr);gap:2.6rem 2rem}
+.props{grid-template-columns:repeat(4,1fr);gap:2.6rem 2rem}
 .props li{display:block}
 .mark{width:148px;height:148px;margin-bottom:.8rem}
 .film{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}
@@ -174,7 +178,7 @@ h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
 <img class="tree" src="img/tree_round.webp" width="190" loading="lazy" alt="" style="right:-40px;top:36px">
 <img class="tree" src="img/tree_pine.webp" width="120" loading="lazy" alt="" style="right:120px;top:-22px">
 <img class="tree" src="img/tree_round.webp" width="150" loading="lazy" alt="" style="left:-100px;bottom:-40px">
-<h2>Six props</h2>
+<h2>Eight kinds of props</h2>
 <ul class="props">
 <li><span class="mark"><img src="img/prop-ramp.webp" width="176" height="296" loading="lazy" alt=""></span><div><h3>Ramp</h3><p>Launches a car over one lane, onto whatever is there.</p></div></li>
 <li><span class="mark"><img src="img/prop-oil.webp" width="236" height="300" loading="lazy" alt=""></span><div><h3>Oil slick</h3><p>Cars skid and slide into the next lane.</p></div></li>
@@ -182,28 +186,35 @@ h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
 <li><span class="mark wide"><img src="img/prop-tanker.webp" width="300" height="87" loading="lazy" alt=""></span><div><h3>Prop tanker</h3><p>Sits by the road until something hits it, then blows up everything nearby.</p></div></li>
 <li><span class="mark"><img src="img/prop-pusher.webp" width="206" height="300" loading="lazy" alt=""></span><div><h3>Side pusher</h3><p>Shoves passing cars into the next lane. You choose which way.</p></div></li>
 <li><span class="mark"><img src="img/prop-crates.webp" width="255" height="253" loading="lazy" alt=""></span><div><h3>Crate stack</h3><p>Empty crates that scatter when hit. Cars that run over one will skid.</p></div></li>
+<li><span class="mark"><img src="img/prop-ramp-long.png" width="86" height="300" loading="lazy" alt=""></span><div><h3>Long ramp</h3><p>Over twice as long as the ramp. It throws cars over the highway median.</p></div></li>
+<li><span class="mark"><img src="img/prop-trigger.png" width="200" height="258" loading="lazy" alt=""></span><div><h3>Remote trigger</h3><p>Pick the second it fires before Action. Everything nearby is blown away.</p></div></li>
 </ul>
 </section>
 
 <section class="band dark">
-<h2>7 sets and a finale</h2>
-<p class="lead">You start at Suburban Crossroads. From there, every set brings something bigger to break.</p>
+<h2>Three movies, 19 scenes</h2>
+<p class="lead">You start at Suburban Crossroads. Finish a movie's finale and the next movie opens.</p>
+<h3 class="movie">Starter · 8 scenes</h3>
 <ul class="film">
 <li><div class="frame"><img src="img/set-gas.jpg" width="720" height="640" loading="lazy" alt="Explosions next to a gas station canopy"></div><h3>Gas Station Junction</h3><p>Traffic on one side, fuel on the other.</p></li>
 <li><div class="frame"><img src="img/set-roundabout.jpg" width="720" height="640" loading="lazy" alt="A light tower falling across a roundabout"></div><h3>The Roundabout</h3><p>There's a light tower in the middle, for now.</p></li>
 <li><div class="frame"><img src="img/set-train.jpg" width="720" height="640" loading="lazy" alt="A freight train running through wrecked cars at a level crossing"></div><h3>Level Crossing</h3><p>The train keeps to its timetable. It never brakes.</p></li>
 <li><div class="frame"><img src="img/set-storefront.jpg" width="720" height="640" loading="lazy" alt="A car crashing through a fake storefront"></div><h3>The T-Junction</h3><p>The road ends at a fake storefront.</p></li>
 <li><div class="frame"><img src="img/set-lot.jpg" width="720" height="640" loading="lazy" alt="A fireball in the middle of a full parking lot"></div><h3>Lot Rush</h3><p>A quiet parking lot, full of parked cars.</p></li>
-<li><div class="frame"><img src="img/set-signal.jpg" width="720" height="640" loading="lazy" alt="A chain of 22 crashes covering a whole junction"></div><h3>Signal Failure</h3><p>The finale. Every light goes out at once.</p></li>
+<li><div class="frame"><img src="img/set-signal.jpg" width="720" height="640" loading="lazy" alt="A chain of 22 crashes covering a whole junction"></div><h3>Signal Failure</h3><p>Starter's finale. Every light goes out at once.</p></li>
 </ul>
-<p class="note">Also on the schedule: Double Cross, two junctions back to back.</p>
+<p class="note">Also in Starter: Suburban Crossroads, and Double Cross, two junctions back to back.</p>
+<ul class="film two">
+<li><div class="frame"><img src="img/set-overpass.jpg" width="720" height="640" loading="lazy" alt="A chain of 18 crashes under a falling overpass"></div><h3>Downtown Mayhem · 6 scenes</h3><p>The crew hits the city: rows of fake storefronts, a tram and a falling overpass. Backlot Street, Tram Junction, Six-Way Star, Roadworks Detour, Toll Plaza and Overpass Drop.</p></li>
+<li><div class="frame"><img src="img/set-airport.jpg" width="720" height="640" loading="lazy" alt="Wrecked cars around a passenger jet on an airport taxiway"></div><h3>The Long Take · 5 scenes</h3><p>Sets several cameras wide. Highway Merge, Twin Roundabouts, Container Dock, Airport Taxiway and the finale, One-Take Avenue.</p></li>
+</ul>
 </section>
 
 <section class="band">
 <h2>Before you roll</h2>
 <ul class="facts">
-<li><h3>What opens when</h3><p>Scenes 1 and 2 are open from the start. The Full Version, a one-time purchase, opens Scenes 3 to 8 and the Daily Take.</p></li>
-<li><h3>Daily Take</h3><p>Finish the finale to get one new set-up a day, the same for everyone.</p></li>
+<li><h3>What opens when</h3><p>Scenes 1 and 2 are open from the start. The Full Version, a one-time purchase, opens Scenes 3 to 19 and the Daily Takes.</p></li>
+<li><h3>Daily Take</h3><p>Each movie has its own. Finish that movie's finale to get one new set-up a day, the same for everyone.</p></li>
 <li><h3>Reasons to reshoot</h3><p>Star ratings for every scene, shot requests that pay a bonus, and a replay of your best take.</p></li>
 <li><h3>No one gets hurt</h3><p>There are no people on screen, only cars, props and a film crew's gear.</p></li>
 <li><h3>Eight languages</h3><p>English, French, German, Italian, Japanese, Portuguese, and Simplified and Traditional Chinese.</p></li>
