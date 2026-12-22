@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crash Shot: Stunt Director</title>
+<meta name="description" content="Plan the crash, never touch the wheel. A physics puzzle on a movie set for iPhone and iPad: place the props, call Action and see how far one bump goes.">
+<link rel="canonical" href="https://catoldcui.github.io/crashshot/game/">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffbf1f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crash Shot: Stunt Director">
+<meta property="og:description" content="Plan the crash. Never touch the wheel. For iPhone and iPad.">
+<meta property="og:url" content="https://catoldcui.github.io/crashshot/game/">
+<meta property="og:image" content="https://catoldcui.github.io/crashshot/game/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A top-down pile-up on a movie set, with the title Crash Shot: Stunt Director">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="preload" href="fonts/mplus-rounded-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/mplus-rounded-500.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:900;font-display:swap;src:url(fonts/mplus-rounded-900.woff2) format("woff2")}
+:root{color-scheme:only light;--ink:#211f29;--night:#17161d;--paper:#faf5e6;--gold:#ffbf1f;--grass:#8cb164;--road:#3b4048;--curb:#d7d3c5;--soft:#c9c4b6;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1180px)/2)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--paper);color:var(--ink);font:500 17px/1.6 "M PLUS Rounded 1c",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+h2{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.12;font-weight:900;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.25;font-weight:900}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.band{padding:clamp(3.2rem,7vw,6rem) var(--side)}
+.lead{max-width:40rem;margin-top:.8rem}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lead{color:var(--soft)}
+.btn{display:inline-block;padding:.95rem 1.5rem;border-radius:16px;background:var(--ink);color:#fff;font-weight:900;font-size:1.08rem;line-height:1.3;text-decoration:none;box-shadow:0 5px 0 #0004}
+.btn:hover{background:#3a3747}
+
+/* opening: title card, road, trailer */
+.open{display:grid;background:var(--gold)}
+.card{padding:1.6rem var(--gut) 1.8rem;text-align:center}
+.logo{width:clamp(112px,31vw,150px);margin:0 auto .5rem}
+h1{font-size:clamp(2.7rem,12.6vw,5.4rem);line-height:1.02;font-weight:900;letter-spacing:-.01em}
+h1 span{display:block;white-space:nowrap;color:#fff;text-shadow:.095em 0em var(--ink),.092em .025em var(--ink),.082em .047em var(--ink),.067em .067em var(--ink),.048em .082em var(--ink),.025em .092em var(--ink),0em .095em var(--ink),-.025em .092em var(--ink),-.047em .082em var(--ink),-.067em .067em var(--ink),-.082em .047em var(--ink),-.092em .025em var(--ink),-.095em 0em var(--ink),-.092em -.025em var(--ink),-.082em -.047em var(--ink),-.067em -.067em var(--ink),-.048em -.082em var(--ink),-.025em -.092em var(--ink),0em -.095em var(--ink),.025em -.092em var(--ink),.048em -.082em var(--ink),.067em -.067em var(--ink),.082em -.048em var(--ink),.092em -.025em var(--ink),0 .16em var(--ink)}
+h1 span+span{color:var(--gold);font-size:.84em}
+.tag{margin:1rem 0 1.2rem;font-size:1.22rem;line-height:1.35;font-weight:900}
+.tag span{display:inline-block}
+.fine{margin-top:.8rem;font-size:.95rem}
+.road{position:relative;height:172px;overflow:hidden;background:linear-gradient(var(--curb) 0 7px,var(--road) 7px 12px,#f5f1e6 12px 14px,transparent 14px calc(100% - 14px),#f5f1e6 calc(100% - 14px) calc(100% - 12px),var(--road) calc(100% - 12px) calc(100% - 7px),var(--curb) calc(100% - 7px)),linear-gradient(90deg,#f5f1e6 55%,transparent 0) 50% 50%/62px 4px repeat-x,var(--road)}
+.road img{position:absolute;top:0;left:calc(50% - 566px);height:172px;width:1032px;max-width:none}
+.trailer{padding:2rem var(--gut) 0;background:var(--paper)}
+.phone{width:min(76vw,310px);margin:0 auto;padding:10px;border-radius:44px;background:var(--night);box-shadow:0 0 0 3px #45424f inset,0 22px 40px #0005}
+.phone .clip{border-radius:34px}
+.clip{position:relative;overflow:hidden;background:var(--night)}
+.clip video{width:100%}
+.clip button{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border:0;border-radius:50%;background:#17161dcc;color:#fff;cursor:pointer;display:grid;place-items:center}
+.clip svg{width:22px;height:22px;fill:currentColor}
+
+.steps{display:grid;gap:2rem;margin-top:2rem}
+.steps img{width:100%;border-radius:18px;border:4px solid var(--ink)}
+.steps h3{margin:.9rem 0 .2rem}
+.after{max-width:46rem;margin-top:2.2rem}
+
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(66vw,280px);gap:18px;margin:1.8rem calc(var(--gut)*-1) 0;padding:6px var(--gut) 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
+.row li{scroll-snap-align:start}
+.dmg{display:flex;align-items:baseline;justify-content:space-between;font-weight:900}
+.dmg b{font-size:1.9rem;line-height:1.2;color:var(--gold);font-weight:900}
+.bar{height:10px;margin:.35rem 0 .9rem;border-radius:5px;background:#45424f}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.row .clip{border-radius:18px}
+.row p{margin-top:.7rem;color:var(--soft);font-size:1rem;line-height:1.45}
+.note{margin-top:1.2rem;font-size:.92rem;color:var(--soft)}
+
+.lawn{position:relative;overflow:hidden;background:repeating-linear-gradient(115deg,var(--grass) 0 46px,#92b76a 46px 92px)}
+.lawn>*{position:relative}
+.lawn>.tree{display:none;position:absolute}
+.props{display:grid;gap:1.3rem;margin-top:2rem}
+.props li{display:grid;grid-template-columns:104px 1fr;gap:1.1rem;align-items:center}
+.mark{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;background:var(--road);position:relative}
+.mark::after{content:"";position:absolute;inset:7px;border:3px dashed var(--gold);border-radius:50%}
+.mark img{width:62%;height:62%;object-fit:contain}
+.mark.wide img{width:76%}
+.props p{line-height:1.45}
+
+.film{display:grid;grid-template-columns:1fr 1fr;margin-top:2rem;row-gap:1.8rem}
+.frame{padding:20px 5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Crect x='6' width='14' height='11' rx='3' fill='%23faf5e6'/%3E%3C/svg%3E") 0 5px/26px 12px round no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Crect x='6' width='14' height='11' rx='3' fill='%23faf5e6'/%3E%3C/svg%3E") 0 calc(100% - 4px)/26px 12px round no-repeat,#0c0b10}
+.frame img{width:100%;border-radius:6px}
+.film h3{margin:.8rem .5rem .15rem;font-size:1.08rem;color:var(--gold)}
+.film p{margin:0 .5rem;font-size:.95rem;line-height:1.4;color:var(--soft)}
+
+.facts{display:grid;gap:1.5rem 3rem;margin-top:1.8rem}
+.facts p{margin-top:.2rem}
+
+.end{background:var(--gold);text-align:center}
+.end .btn{margin-top:1.4rem}
+footer{background:var(--night);color:var(--soft);padding:2.4rem var(--side) 3rem;font-size:.95rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+footer li a{display:inline-block;padding:.6rem 0}
+footer p{margin-top:1rem;font-size:.84rem;line-height:1.55;max-width:52rem}
+
+@media(min-width:640px){
+.steps{grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.props{grid-template-columns:1fr 1fr;gap:1.8rem 2.4rem}
+.facts{grid-template-columns:1fr 1fr}
+}
+@media(min-width:820px){
+.row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:2rem;margin-inline:0;padding-inline:0;overflow:visible}
+.props{grid-template-columns:repeat(3,1fr);gap:2.6rem 2rem}
+.props li{display:block}
+.mark{width:148px;height:148px;margin-bottom:.8rem}
+.film{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}
+.frame{padding:26px 7px}
+}
+@media(min-width:900px){
+.open{display:block;position:relative}
+.card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:500px;margin:0 calc(var(--side) + 380px) 0 var(--side);padding:1.8rem 0 1.8rem 8px;text-align:left}
+.logo{width:150px;margin:0 0 .4rem}
+h1{font-size:clamp(3.6rem,7.2vw,5.2rem)}
+.tag{font-size:1.5rem;margin:1.2rem 0 1.4rem}
+.road{height:200px}
+.road img{height:200px;width:1200px;left:calc(50% - 700px)}
+.trailer{position:absolute;right:var(--side);bottom:30px;width:352px;padding:0;background:none}
+.phone{width:100%}
+}
+@media(min-width:1240px){
+.brand{display:flex;align-items:center;gap:1.1rem}
+.logo{margin:0}
+h1{font-size:clamp(5.1rem,6.8vw,5.7rem)}
+.lawn>.tree{display:block}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="open">
+<div class="card">
+<div class="brand"><img class="logo" src="img/logo.webp" width="535" height="560" alt=""><h1><span>Crash Shot</span> <span>Stunt Director</span></h1></div>
+<p class="tag"><span>Plan the crash.</span> <span>Never touch the wheel.</span></p>
+<a class="btn" href="https://apps.apple.com/app/id6848912444" rel="noopener">Crash Shot on the App Store</a>
+<p class="fine">For iPhone and iPad, iOS 16 or later</p>
+</div>
+<div class="road"><img src="img/pileup.webp" width="2400" height="400" alt="Seen from above: a red sports car flies off a ramp toward a pile-up around a crashed tanker truck"></div>
+<div class="trailer"><div class="phone"><div class="clip"><video src="video/trailer.mp4" poster="img/trailer.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Gameplay: a light tower, a storefront, a gas station, a train and a parking lot all get wrecked, 16 seconds, no sound"></video></div></div></div>
+</header>
+
+<section class="band">
+<h2>You run the stunts on a movie set</h2>
+<p class="lead">The cars drive themselves. Your job is to work out what they'll hit.</p>
+<ol class="steps">
+<li><img src="img/step-rehearsal.jpg" width="720" height="480" loading="lazy" alt="Traffic driving through the gas station junction during a rehearsal"><h3>Watch the rehearsal</h3><p>See where every car will be, and when.</p></li>
+<li><img src="img/step-place.jpg" width="720" height="480" loading="lazy" alt="The prop tray: ramp, oil slick, fake roadblock, prop tanker, side pusher and crate stack, with the Action button below"><h3>Place your props</h3><p>Tap a mark on the road and choose what goes there.</p></li>
+<li><img src="img/step-action.jpg" width="720" height="480" loading="lazy" alt="An explosion beside the gas station with Chain ×12 on screen"><h3>Call Action</h3><p>Now it's out of your hands. One car clips a ramp, lands in the next lane, and the chain starts.</p></li>
+</ol>
+<p class="after">Every take pays a budget based on the damage. Spend it on upgrades, or reshoot the same traffic with a different layout.</p>
+</section>
+
+<section class="band dark">
+<h2>Same traffic, three layouts</h2>
+<p class="lead">The cars never change. Only the props do.</p>
+<ul class="row" tabindex="0" aria-label="Three takes of the same scene">
+<li><div class="dmg">Try 1 <b>721</b></div><div class="bar"><i style="width:2.8%"></i></div><div class="clip"><video src="video/try-1.mp4" poster="img/try-1.jpg" width="432" height="768" muted playsinline controls preload="none" aria-label="Try 1: 721 damage, 4 seconds, no sound"></video></div><p>A fake roadblock, a ramp and an oil slick</p></li>
+<li><div class="dmg">Try 2 <b>8,129</b></div><div class="bar"><i style="width:31%"></i></div><div class="clip"><video src="video/try-2.mp4" poster="img/try-2.jpg" width="432" height="768" muted playsinline controls preload="none" aria-label="Try 2: 8,129 damage, 5 seconds, no sound"></video></div><p>Two ramps and an oil slick</p></li>
+<li><div class="dmg">Try 3 <b>26,195</b></div><div class="bar"><i style="width:100%"></i></div><div class="clip"><video src="video/try-3.mp4" poster="img/try-3.jpg" width="432" height="768" muted playsinline controls preload="none" aria-label="Try 3: 26,195 damage, 8 seconds, no sound"></video></div><p>A ramp, an oil slick and a prop tanker</p></li>
+</ul>
+<p class="note">Real gameplay from Scene 2, edited for length, with some upgrades already bought.</p>
+</section>
+
+<section class="band lawn">
+<img class="tree" src="img/tree_round.webp" width="190" loading="lazy" alt="" style="right:-40px;top:36px">
+<img class="tree" src="img/tree_pine.webp" width="120" loading="lazy" alt="" style="right:120px;top:-22px">
+<img class="tree" src="img/tree_round.webp" width="150" loading="lazy" alt="" style="left:-100px;bottom:-40px">
+<h2>Six props</h2>
+<ul class="props">
+<li><span class="mark"><img src="img/prop-ramp.webp" width="176" height="296" loading="lazy" alt=""></span><div><h3>Ramp</h3><p>Launches a car over one lane, onto whatever is there.</p></div></li>
+<li><span class="mark"><img src="img/prop-oil.webp" width="236" height="300" loading="lazy" alt=""></span><div><h3>Oil slick</h3><p>Cars skid and slide into the next lane.</p></div></li>
+<li><span class="mark wide"><img src="img/prop-roadblock.webp" width="216" height="50" loading="lazy" alt=""></span><div><h3>Fake roadblock</h3><p>The first car slams on the brakes. The rest pile into it.</p></div></li>
+<li><span class="mark wide"><img src="img/prop-tanker.webp" width="300" height="87" loading="lazy" alt=""></span><div><h3>Prop tanker</h3><p>Sits by the road until something hits it, then blows up everything nearby.</p></div></li>
+<li><span class="mark"><img src="img/prop-pusher.webp" width="206" height="300" loading="lazy" alt=""></span><div><h3>Side pusher</h3><p>Shoves passing cars into the next lane. You choose which way.</p></div></li>
+<li><span class="mark"><img src="img/prop-crates.webp" width="255" height="253" loading="lazy" alt=""></span><div><h3>Crate stack</h3><p>Empty crates that scatter when hit. Cars that run over one will skid.</p></div></li>
+</ul>
+</section>
+
+<section class="band dark">
+<h2>7 sets and a finale</h2>
+<p class="lead">You start at Suburban Crossroads. From there, every set brings something bigger to break.</p>
+<ul class="film">
+<li><div class="frame"><img src="img/set-gas.jpg" width="720" height="640" loading="lazy" alt="Explosions next to a gas station canopy"></div><h3>Gas Station Junction</h3><p>Traffic on one side, fuel on the other.</p></li>
+<li><div class="frame"><img src="img/set-roundabout.jpg" width="720" height="640" loading="lazy" alt="A light tower falling across a roundabout"></div><h3>The Roundabout</h3><p>There's a light tower in the middle, for now.</p></li>
+<li><div class="frame"><img src="img/set-train.jpg" width="720" height="640" loading="lazy" alt="A freight train running through wrecked cars at a level crossing"></div><h3>Level Crossing</h3><p>The train keeps to its timetable. It never brakes.</p></li>
+<li><div class="frame"><img src="img/set-storefront.jpg" width="720" height="640" loading="lazy" alt="A car crashing through a fake storefront"></div><h3>The T-Junction</h3><p>The road ends at a fake storefront.</p></li>
+<li><div class="frame"><img src="img/set-lot.jpg" width="720" height="640" loading="lazy" alt="A fireball in the middle of a full parking lot"></div><h3>Lot Rush</h3><p>A quiet parking lot, full of parked cars.</p></li>
+<li><div class="frame"><img src="img/set-signal.jpg" width="720" height="640" loading="lazy" alt="A chain of 22 crashes covering a whole junction"></div><h3>Signal Failure</h3><p>The finale. Every light goes out at once.</p></li>
+</ul>
+<p class="note">Also on the schedule: Double Cross, two junctions back to back.</p>
+</section>
+
+<section class="band">
+<h2>Before you roll</h2>
+<ul class="facts">
+<li><h3>What opens when</h3><p>Scenes 1 and 2 are open from the start. The Full Version, a one-time purchase, opens Scenes 3 to 8 and the Daily Take.</p></li>
+<li><h3>Daily Take</h3><p>Finish the finale to get one new set-up a day, the same for everyone.</p></li>
+<li><h3>Reasons to reshoot</h3><p>Star ratings for every scene, shot requests that pay a bonus, and a replay of your best take.</p></li>
+<li><h3>No one gets hurt</h3><p>There are no people on screen, only cars, props and a film crew's gear.</p></li>
+<li><h3>Eight languages</h3><p>English, French, German, Italian, Japanese, Portuguese, and Simplified and Traditional Chinese.</p></li>
+<li><h3>No account</h3><p>Your progress is saved on your device.</p></li>
+</ul>
+</section>
+
+<section class="band end">
+<h2>The director wants one more take</h2>
+<a class="btn" href="https://apps.apple.com/app/id6848912444" rel="noopener">Crash Shot on the App Store</a>
+</section>
+</main>
+
+<footer>
+<ul>
+<li><a href="../index.html">Support</a></li>
+<li><a href="../privacy-en.html">Privacy Policy</a></li>
+<li><a href="../terms-en.html">Terms of Use</a></li>
+<li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
+</ul>
+<p>© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+{
+const icon={Play:'M7 4l14 8-14 8z',Pause:'M6 4h4v16H6zM14 4h4v16h-4z',Replay:'M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+for(const box of document.querySelectorAll('.clip')){
+  const v=box.querySelector('video'),b=document.createElement('button');
+  let held=calm; // stays still until the visitor presses play
+  const show=()=>{const s=v.ended?'Replay':v.paused?'Play':'Pause';b.setAttribute('aria-label',s+' clip');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon[s]+'"/></svg>'};
+  const play=()=>v.play().catch(show);
+  v.muted=true;v.controls=false;b.type='button';show();box.append(b);
+  for(const e of['play','pause','ended'])v.addEventListener(e,show);
+  b.addEventListener('click',()=>{if(v.paused){held=false;play()}else{held=true;v.pause()}});
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!held&&!v.ended)play()},{threshold:.4}).observe(v);
+}
+}
+</script>
+</body>
+</html>
