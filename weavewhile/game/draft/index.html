@@ -33,7 +33,7 @@ img,video,canvas{display:block;max-width:100%}
 h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
 h1,h2,h3,.num,.btn,.big{font-family:"Jersey 15","Noto Sans",system-ui,sans-serif;font-weight:400}
-h2{font-size:clamp(2.5rem,7vw,4rem);line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.5rem,7vw,4rem);line-height:.88;text-wrap:balance}
 h3{font-size:1.75rem;line-height:1.05}
 a{color:inherit;text-underline-offset:.2em}
 button{font:inherit;color:inherit}
@@ -46,8 +46,9 @@ button{font:inherit;color:inherit}
 
 /* the workshop: shelf, name, loom */
 .room{position:relative;background:#432a1d url(img/wall.webp) 50% 0/426px auto;color:var(--cream);text-align:center}
-.shelf{height:124px;background:url(img/shelf.webp) calc(50% + 97px) 0/576px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px));mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px))}
-.name{position:relative;padding:0 var(--gut) 1.5rem;background:radial-gradient(ellipse 60% 100% at 50% 0,#e8963a3d,transparent)}
+.shelf{position:relative;height:124px;background:url(img/shelf.webp) calc(50% + 97px) 0/576px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px)),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px)),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.room::before{content:"";position:absolute;inset:0 0 auto;height:min(70vh,620px);background:radial-gradient(ellipse 46% 62% at 50% 30%,#e8963a42,transparent)}
+.name{position:relative;padding:0 var(--gut) 1.5rem}
 h1{font-size:clamp(4.6rem,22vw,9.5rem);line-height:.8;text-shadow:.03em .03em 0 var(--night),.06em .06em 0 var(--night)}
 .tag{margin:.9rem 0 1.1rem;font-size:1.25rem;font-weight:700;line-height:1.3}
 .name .fine{margin-top:.6rem;color:var(--pale)}
@@ -116,7 +117,8 @@ h1{font-size:clamp(4.6rem,22vw,9.5rem);line-height:.8;text-shadow:.03em .03em 0 
 .split{display:grid;gap:2.6rem;align-items:center;justify-items:center}
 .rate{display:grid;gap:1.1rem;margin-top:1.8rem}
 .rate dt{font-weight:700;color:var(--pale)}
-.rate .num{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.95;color:#f0b93c}
+.rate dd{font-weight:700}
+.rate .num{display:block;font-size:clamp(3.4rem,12vw,5rem);line-height:.8;font-weight:400;color:#f0b93c;margin:.35rem 0 .3rem;white-space:nowrap}
 .dark .fine{margin-top:1.1rem;color:var(--pale)}
 .count{margin-top:1.6rem;padding:.35rem .7rem .45rem;border:12px solid transparent;border-image:url(img/card.webp) 34 fill/12px;color:var(--ink);line-height:1.45}
 .count b{font:400 1.9rem/1 "Jersey 15","Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
@@ -157,7 +159,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 }
 @media(min-width:820px){
 :root{--c:10px;--p:4px}
-.shelf{height:214px;background-size:996px auto;background-position:calc(50% + 109px) 0;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px));mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px))}
+.shelf{height:214px;background-size:996px auto;background-position:calc(50% + 109px) 0;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px)),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px)),linear-gradient(#000 80%,transparent)}
 .name{margin-top:-24px;padding-bottom:1.9rem}
 .tag{font-size:1.5rem}
 .shed{height:calc(var(--c)*46)}
@@ -179,7 +181,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 }
 @media(min-width:820px) and (max-width:1180px){.pieces{gap:8px;--p:3px}#master{--p:3px}.pair li{grid-template-columns:1fr;justify-items:center;text-align:center}}
 @media(min-width:1000px){.coats img{--p:3px}}
-@media(min-width:1180px){.lantern{position:absolute;right:0;top:0;width:153px;height:255px;background:url(img/lantern.webp) 0 0/153px auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}}
+@media(min-width:1180px){.lantern{position:absolute;right:0;top:0;width:153px;height:226px;background:url(img/lantern.webp) 0 0/153px auto;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 44%,#000 55%,transparent);mask-image:radial-gradient(ellipse 72% 78% at 50% 44%,#000 55%,transparent)}}
 </style>
 </head>
 <body>
@@ -241,7 +243,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 <div>
 <h2>It keeps weaving while you're away</h2>
 <p class="lead">Close the game and the loom carries on, however long you're gone. Weaving earns spools. Spools buy a faster shuttle, better treadles and heddles, a fuller creel, and tools that change what the loom can weave.</p>
-<dl class="rate"><div><dt>Minute one</dt><dd class="num">6 spools a minute</dd></div><div><dt>Six days later</dt><dd class="num">251 billion a minute</dd></div></dl>
+<dl class="rate"><div><dt>Minute one</dt><dd><span class="num">6</span> spools a minute</dd></div><div><dt>Six days later</dt><dd><span class="num">251 billion</span> spools a minute</dd></div></dl>
 <p class="fine">Both numbers come from the real game, played by a test player who looked in once a day. Yours will be different.</p>
 <p class="count">This page's loom has woven <b id="n1">0</b> rows since you got here. Switch to another tab for a bit, then come back.</p>
 </div>
@@ -254,7 +256,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 <p class="lead">Every piece you cut takes its place, by item and motif. This is one page of the catalog: the coat, in all seven motifs.</p>
 <ul class="coats" id="coats"></ul>
 <div class="goal">
-<img class="px" id="master" src="img/master.png" width="140" height="138" loading="lazy" alt="A masterpiece: a tapestry of four bolts in rosette, diamond, key fret and twill">
+<img class="px" id="master" src="img/master.png" width="140" height="138" alt="A masterpiece: a tapestry of four bolts in rosette, diamond, key fret and twill">
 <div>
 <h3>Make the masterpiece</h3>
 <p>Fill enough of every page and the masterpiece opens: a large tapestry made from bolts you choose. It's what the whole mill works toward.</p>
@@ -268,7 +270,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 <div class="phone"><div class="clip" data-sound><video src="video/sound.mp4" poster="img/sound.jpg" width="540" height="960" playsinline controls preload="none" aria-label="Gameplay with sound: three cloths on the loom at real speed, 13 seconds"></video></div></div>
 <div>
 <h2>Turn the sound on for this one</h2>
-<p class="lead">This is real speed, with nothing but the loom. The game also has its own music. Each has a switch.</p>
+<p class="lead">This is real speed, with nothing but the loom. The game has its own music too, and each has its own switch.</p>
 <ul class="facts">
 <li><h3>A minute or an hour</h3><p>The loom doesn't need you to watch it.</p></li>
 <li><h3>Reminders, if you say yes</h3><p>At most one a day, only in the daytime.</p></li>
@@ -279,6 +281,7 @@ footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
 </div></section>
 
 <section class="end">
+<div class="beam"></div>
 <div>
 <h2>While you read this, the loom up top wove <b id="n2">a few more</b> rows</h2>
 <p>The next bolt is yours.</p>
@@ -417,7 +420,7 @@ function change(){show();cutAll();loom.next()}
 mBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=pick.fam){pick.fam=b.dataset.k;change()}});
 dBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   if(k>1)pick.dyes=[2,3,4].filter(d=>pick.dyes.includes(d)!=(d==k));else pick[k]=!pick[k];change()});
-$('#coats').innerHTML=MOTIFS.map(([k,n])=>`<li><figure><img src="img/coat-${k}.png" width="40" height="76" loading="lazy" alt=""><figcaption>${n}</figcaption></figure></li>`).join('');
+$('#coats').innerHTML=MOTIFS.map(([k,n])=>`<li><figure><img src="img/coat-${k}.png" width="40" height="76" alt=""><figcaption>${n}</figcaption></figure></li>`).join('');
 
 // the loom: 56 rows a minute, the top speed in the game's first mill
 const loom=(()=>{
