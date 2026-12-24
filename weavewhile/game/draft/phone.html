@@ -1,4 +1,6 @@
-<!doctype html><meta name="robots" content="noindex"><body style="margin:0;background:#888;display:flex;gap:12px"><script>
-const q=new URLSearchParams(location.search),y=+q.get('y')||0,w=+q.get('w')||390,h=+q.get('h')||940,n=+q.get('n')||3,u=q.get('u')||'./';
-for(let i=0;i<n;i++){const f=document.createElement('iframe');f.src=u;f.style.cssText=`border:0;width:${w}px;height:${h}px;flex:none`;f.onload=()=>{f.contentWindow.scrollTo(0,y+i*h);document.title=f.contentDocument.documentElement.scrollHeight+' sw'+f.contentDocument.documentElement.scrollWidth};document.body.append(f)}
+<!doctype html><meta name="robots" content="noindex"><body style="margin:0;background:#888"><div aria-hidden="true" style="display:flex;gap:10px"></div><script>
+const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||900,n=+q.get('n')||3,u=q.get('u')||'./';let y=0;const F=[];
+const go=()=>F.forEach((f,i)=>f.contentWindow.scrollTo(0,y+i*h));
+for(let i=0;i<n;i++){const f=document.createElement('iframe');f.src=u;f.style.cssText=`border:0;width:${w}px;height:${h}px;flex:none`;f.onload=()=>{const s=f.contentDocument.createElement('style');s.textContent='html{scrollbar-width:none}';f.contentDocument.head.append(s);setTimeout(()=>{go();const e=f.contentDocument.documentElement;document.title=e.scrollHeight+' '+e.scrollWidth+'/'+e.clientWidth},200)};document.body.firstChild.append(f);F.push(f)}
+onkeydown=e=>{if(e.key=='n'){y+=n*h;go()}if(e.key=='k'){for(const f of F)f.contentDocument.querySelector('[data-k=diamond]').click()}};
 </script>
