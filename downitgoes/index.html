@@ -30,21 +30,19 @@ const STORE = 'https://apps.apple.com/app/id6851446652';
 @font-face{font-family:Noto;font-weight:500;font-display:swap;src:url(fonts/noto-500-latin.woff2) format("woff2")}
 @font-face{font-family:NotoSC;font-weight:900;font-display:swap;src:url(fonts/noto-900-zh.woff2) format("woff2");unicode-range:U+3000-9FFF,U+FF00-FFEF,U+30FB}
 @font-face{font-family:NotoSC;font-weight:500;font-display:swap;src:url(fonts/noto-500-zh.woff2) format("woff2");unicode-range:U+3000-9FFF,U+FF00-FFEF,U+30FB}
-:root{color-scheme:only light;--ink:#18202a;--cream:#fff3d9;--paper:#fff9ec;--gold:#ffce3a;--ply:#f3b061;--blue:#1e5faa;--deep:#123d76;--sand:#f3c993;--teal:#2a9d92;--soft:#3e5560;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1160px)/2)}
+:root{color-scheme:only light;--ink:#18202a;--paper:#fff9ec;--gold:#ffce3a;--ply:#f3b061;--soft:#3e5560;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1160px)/2)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--paper);color:var(--ink);font:500 17px/1.6 Noto,NotoSC,system-ui,-apple-system,"PingFang SC","Segoe UI",Roboto,sans-serif}
 img,video{display:block;max-width:100%;height:auto}
-h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-h1,h2,h3,b,.btn,.soon,#blast{font-weight:900}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,.btn,.soon,#blast{font-weight:900}
 h2{font-size:clamp(1.95rem,5.2vw,3.1rem);line-height:1.12;text-wrap:balance}
-h3{font-size:1.22rem;line-height:1.3}
 a{color:inherit;text-underline-offset:.2em}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .band{padding:clamp(3.2rem,7vw,5.6rem) var(--side)}
-.lead{max-width:38rem;margin-top:.8rem}
 .tape{height:20px;background:url(img/hazard-strip.png) 50% 0/36px 20px repeat-x;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink);position:relative;z-index:2}
 .btn{display:inline-block;min-height:60px;padding:.75rem 1.2rem .95rem;border:15px solid transparent;border-width:0 15px;border-image:url(img/push-bar.png) 60 fill/20px;color:#fff;font-size:1.12rem;line-height:1.35;text-decoration:none;text-align:center;text-shadow:0 2px 0 #7c1a18}
 .sale .btn{font-size:1em;white-space:nowrap}
@@ -96,29 +94,11 @@ h1{margin-block:-9px 0!important;font-size:min(12.4vw,53px);line-height:1.1;lett
 #blast.off{border-image-source:url(img/push-bar-off.png);text-shadow:0 3px 0 #333b}
 #blast:active{transform:translateY(3px)}
 #ear{flex:none;width:58px;height:58px;align-self:center;border:3px solid var(--ink);border-radius:13px;background:#fff;box-shadow:inset 0 -5px 0 #d9d9df;display:grid;place-items:center}
-#ear svg,.clip svg{width:26px;height:26px;fill:currentColor}
+#ear svg{width:26px;height:26px;fill:currentColor}
 .ways{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:11px;font-size:.94rem;line-height:1.3}
 .ways span{margin-right:5px}
 .ways i{width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;background:#fff6}
 .ways i.on{background:#d9614c}.ways i.on.best{background:var(--gold)}
-
-/* one street, one press */
-.street{background:var(--deep);color:#fff}
-.street .band{padding-bottom:2rem}
-.clip{position:relative;overflow:hidden;background:#d8b98a}
-.clip video{width:100%}
-.clip button{position:absolute;right:10px;bottom:10px;z-index:2;width:46px;height:46px;border-radius:50%;background:#18202ad9;color:#fff;display:grid;place-items:center}
-.street .clip video{aspect-ratio:780/820}
-.tally{position:absolute;left:var(--gut);top:14px;z-index:1;font-weight:900;font-size:1.2rem;line-height:1;color:var(--gold);text-shadow:0 0 5px var(--ink),0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
-.tally b{font-size:3.6rem}
-
-/* what gets in the way */
-.new .row{display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,340px);gap:18px;margin:1.8rem calc(var(--gut)*-1) 0;padding:4px var(--gut) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
-.row li{scroll-snap-align:start}
-.row .clip{border:4px solid var(--ink);border-radius:16px}
-.row .clip video{aspect-ratio:4/3}
-.row h3{margin:.8rem 0 .1rem}
-.row p{line-height:1.45}
 
 /* the last word */
 .end{background:var(--gold);text-align:center;padding-bottom:0}
@@ -143,11 +123,6 @@ h1{font-size:clamp(33px,4.4vw,66px)}
 .talk{flex:1 1 300px;grid-template-columns:92px 1fr;gap:10px}
 .talk>img{width:92px;height:116px}
 .say{min-height:98px}
-.new .row{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:1.8rem;margin-inline:0;padding-inline:0;overflow:visible}
-}
-@media(min-width:760px){
-.street .clip video{aspect-ratio:1920/560}
-.tally{left:var(--side);top:20px;font-size:1.6rem}.tally b{font-size:5rem}
 }
 @media(min-width:900px){
 .scene{--mid:.507}
@@ -185,24 +160,7 @@ h1{font-size:clamp(33px,4.4vw,66px)}
 <p class="ways" id="ways"></p>
 </section>
 </header>
-
-<section class="street">
 <div class="tape"></div>
-<div class="band">
-<h2 data-zh="一栋撞一栋，整条街跟着倒">One building down, the rest follow</h2>
-<p class="lead" data-zh="第 20 关「全城大扫除」：四份炸药，带倒八件。">Level 20, “City cleanup”. Four charges, eight things down.</p>
-</div>
-<div class="clip" id="street"><video data-src="video/street-wide.mp4" data-small="video/street-phone.mp4" poster="img/street-wide.jpg" data-poster="img/street-phone.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a brick building falls and takes a whole street down with it, 10 seconds, no sound"></video><p class="tally" aria-hidden="true"><b id="n">0</b> <span data-zh="件倒了">down</span></p></div>
-</section>
-<div class="tape"></div>
-
-<section class="band new">
-<h2 data-zh="每过五关，多一样新麻烦">Every five levels, something new gets in the way</h2>
-<ul class="row" id="row" tabindex="0" aria-label="Clips from two levels">
-<li><div class="clip"><video data-src="video/piano.mp4" poster="img/piano.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a piano slides off a roof onto an air cushion, 6 seconds, no sound"></video></div><h3 data-zh="接住钢琴">Piano drop</h3><p data-zh="钢琴只有落在气垫上才没事。">The piano is only safe if it lands on the air cushion.</p></li>
-<li><div class="clip"><video data-src="video/water.mp4" poster="img/water.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a water tower bursts and the flood rolls an iron ball into a building, 9 seconds, no sound"></video></div><h3 data-zh="水推着球走">Water power</h3><p data-zh="撞倒水塔，水推着铁球去撞下一栋。">Knock over the tower. The flood rolls the iron ball into the next building.</p></li>
-</ul>
-</section>
 
 <section class="band end">
 <h2 data-zh="楼可不会自己倒">That building won’t drop itself</h2>
@@ -227,7 +185,6 @@ h1{font-size:clamp(33px,4.4vw,66px)}
 const $=id=>document.getElementById(id),all=(s,f)=>document.querySelectorAll(s).forEach(f);
 let zh=false;
 const say=(en,cn)=>zh?cn:en;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- level 1: seven ways to place the charges, seven real recordings from the game ---- */
 const film=$('film'),fall=$('fall'),cols=[...film.querySelectorAll('.col')],way=$('way'),crew=$('crew'),blast=$('blast'),ear=$('ear');
@@ -306,27 +263,6 @@ blast.addEventListener('click',()=>{
 fall.addEventListener('ended',finish);
 ear.addEventListener('click',()=>{loud=!loud;fall.muted=!loud;draw()});
 
-/* ---- clips play while they are on screen ---- */
-const icon={Play:'M7 4l14 8-14 8z',Pause:'M6 4h4v16H6zM14 4h4v16h-4z'},wide=matchMedia('(min-width:760px)');
-const still=calm||navigator.connection?.saveData,clips=[];
-all('.clip',box=>{
-  const v=box.querySelector('video'),b=document.createElement('button');let held=still,near=false;
-  const src=()=>!wide.matches&&v.dataset.small||v.dataset.src;
-  const show=()=>{const s=v.paused?'Play':'Pause';b.setAttribute('aria-label',v.paused?say('Play clip','播放'):say('Pause clip','暂停'));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon[s]+'"/></svg>'};
-  const play=()=>{if(v.dataset.now!=src()){v.dataset.now=src();v.src=src()}const g=v.play();if(g)g.catch(show)};
-  const poster=v.getAttribute('poster');
-  const pick=()=>{v.poster=!wide.matches&&v.dataset.poster||poster;if(v.dataset.now&&v.dataset.now!=src()){v.pause();v.removeAttribute('src');v.dataset.now='';v.load()}show();if(near&&!held)play()};
-  v.muted=true;b.type='button';box.append(b);clips.push(pick);
-  v.addEventListener('play',show);v.addEventListener('pause',show);
-  b.addEventListener('click',()=>{if(v.paused){held=false;play()}else{held=true;v.pause()}});
-  new IntersectionObserver(([e])=>{near=e.isIntersecting;if(!near)v.pause();else if(!held)play()},{threshold:.45}).observe(v);
-});
-wide.addEventListener?.('change',()=>clips.forEach(f=>f()));
-// how many things are down so far in the street clip, in seconds
-const DOWN=[1.86,2.11,2.29,3.21,4.01,4.73,5.71,5.84],sv=$('street').querySelector('video');
-const count=()=>{$('n').textContent=sv.currentTime?DOWN.filter(t=>t<=sv.currentTime).length:8};
-sv.addEventListener('timeupdate',count);
-
 /* ---- two languages: English in the page, Chinese in data-zh ---- */
 all('[data-zh]',e=>{e.dataset.en=e.textContent});
 all('[data-zh-href]',e=>{e.dataset.enHref=e.href});
@@ -336,7 +272,7 @@ function lang(to){
   all('[data-zh]',e=>{e.textContent=zh?e.dataset.zh:e.dataset.en});
   all('[data-zh-href]',e=>{e.href=zh?e.dataset.zhHref:e.dataset.enHref});
   $('tongue').textContent=zh?'English':'中文';$('tongue').lang=zh?'en':'zh-Hans';
-  tell(...words);draw();clips.forEach(f=>f());count();
+  tell(...words);draw();
 }
 $('tongue').addEventListener('click',()=>lang(!zh));
 if(ON_SALE)all('.soon',e=>{const a=document.createElement('a');a.className='btn';a.href=STORE;a.rel='noopener';a.dataset.zh='在 App Store 下载定向爆破';a.dataset.en=a.textContent='Down It Goes on the App Store';e.replaceWith(a)});
