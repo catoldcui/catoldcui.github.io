@@ -435,7 +435,7 @@ const loom=(()=>{
   function add(n){for(let k=Math.min(n,rows+40);k--;){cloth.unshift(live);live=row();dir=-dir}cloth.length=Math.min(cloth.length,rows);made+=n}
   function size(){
     c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--c'));wide=bed.clientWidth;const n=Math.ceil(wide/c/2)*2,h=Math.round(bed.clientHeight/c);
-    if(n==cols&&h==rows)return;
+    if(n==cols&&h==rows){cv.style.left=`${(wide-n*c)/2}px`;return}
     cols=n;rows=h;cv.width=cols;cv.height=rows;img=x.createImageData(cols,rows);
     cv.style.cssText=`width:${cols*c}px;height:${rows*c}px;left:${(wide-cols*c)/2}px`;
     p={...pick};g=0;no=0;rb=0;cloth=[];const made0=made;live=row();add(rows+30);made=made0;draw();bed.classList.add('on');
