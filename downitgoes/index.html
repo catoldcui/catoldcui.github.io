@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Down It Goes: Boom Puzzle</title>
+<meta name="description" content="Call the fall, then hit BLAST. A demolition puzzle for iPhone and iPad: blast the right columns and the building falls exactly where you want. Try the first level right on this page.">
+<link rel="canonical" href="https://catoldcui.github.io/downitgoes/">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#bdf1e4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Down It Goes: Boom Puzzle">
+<meta property="og:description" content="Call the fall, then hit BLAST. Try the first level right on this page.">
+<meta property="og:url" content="https://catoldcui.github.io/downitgoes/">
+<meta property="og:image" content="https://catoldcui.github.io/downitgoes/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An old apartment block tips over next to a lunch truck, under a sign that says Down It Goes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="preload" href="fonts/noto-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// App Store: when the game is on sale, change false to true. Every "Coming soon" on this page becomes a download button.
+const ON_SALE = false;
+const STORE = 'https://apps.apple.com/app/id6851446652';
+</script>
+<style>
+@font-face{font-family:Noto;font-weight:900;font-display:swap;src:url(fonts/noto-900-latin.woff2) format("woff2")}
+@font-face{font-family:Noto;font-weight:500;font-display:swap;src:url(fonts/noto-500-latin.woff2) format("woff2")}
+@font-face{font-family:NotoSC;font-weight:900;font-display:swap;src:url(fonts/noto-900-zh.woff2) format("woff2");unicode-range:U+3000-9FFF,U+FF00-FFEF,U+30FB}
+@font-face{font-family:NotoSC;font-weight:500;font-display:swap;src:url(fonts/noto-500-zh.woff2) format("woff2");unicode-range:U+3000-9FFF,U+FF00-FFEF,U+30FB}
+:root{color-scheme:only light;--ink:#18202a;--cream:#fff3d9;--paper:#fff9ec;--gold:#ffce3a;--ply:#f3b061;--blue:#1e5faa;--deep:#123d76;--sand:#f3c993;--teal:#2a9d92;--soft:#3e5560;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1160px)/2)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--paper);color:var(--ink);font:500 17px/1.6 Noto,NotoSC,system-ui,-apple-system,"PingFang SC","Segoe UI",Roboto,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,b,.btn,.soon,#blast{font-weight:900}
+h2{font-size:clamp(1.95rem,5.2vw,3.1rem);line-height:1.12;text-wrap:balance}
+h3{font-size:1.22rem;line-height:1.3}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.band{padding:clamp(3.2rem,7vw,5.6rem) var(--side)}
+.lead{max-width:38rem;margin-top:.8rem}
+.tape{height:20px;background:url(img/hazard-strip.png) 50% 0/36px 20px repeat-x;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink);position:relative;z-index:2}
+.btn{display:inline-block;min-height:60px;padding:.75rem 1.2rem .95rem;border:15px solid transparent;border-width:0 15px;border-image:url(img/push-bar.png) 60 fill/20px;color:#fff;font-size:1.12rem;line-height:1.35;text-decoration:none;text-align:center;text-shadow:0 2px 0 #7c1a18}
+.sale .btn{font-size:1em;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.soon{display:inline-block;padding:.5rem 1rem .55rem;border:3px solid var(--ink);border-radius:9px;background:var(--gold);line-height:1.35;white-space:nowrap}
+
+/* Level 1, playable. --h is the height of the picture, 17 cells tall and 44 cells wide */
+.scene{--h:96.6vw;--w:calc(var(--h)*2.5882);--mid:.5795;position:relative;overflow:hidden;height:calc(var(--h) + 226px);background:#bdf1e4}
+.film{position:absolute;bottom:0;left:calc(50% - var(--w)*var(--mid));width:var(--w);height:var(--h)}
+.film::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:400px;background:linear-gradient(90deg,#b4cbb9,#c7e3ce,#c5e6d4,#cbf4e1,#c6f2e3,#c0f1e4,#bdf1e4,#baede3,#b4e7df,#acddd7,#a2d0cb)}
+.film>img,.film>video{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.film video{visibility:hidden}
+.film.go video{visibility:visible}
+.film.go .col,.film.go .way{display:none!important}
+.col{position:absolute;top:66%;width:3.9%;height:18%;margin-left:-1.95%}
+.col .plus{position:absolute;left:24.5%;top:46.5%;width:51%;max-width:none;height:auto}
+.col .charge{position:absolute;left:20.85%;bottom:16.4%;width:58.3%;max-width:none;height:auto;visibility:hidden}
+.col[aria-pressed=true] .charge{visibility:visible}
+.col[aria-pressed=true] .plus{visibility:hidden}
+.film.new .plus{animation:here 1.5s ease-in-out infinite}
+.film.new .col:nth-of-type(2) .plus{animation-delay:.18s}.film.new .col:nth-of-type(3) .plus{animation-delay:.36s}
+@keyframes here{50%{transform:scale(1.24)}}
+.way{position:absolute;left:58.46%;top:40.4%;width:5.8%;display:none;overflow:visible}
+.way.pale path{fill:#fbf1e4}
+
+.sign{position:absolute;z-index:3;left:50%;top:54px;width:min(90vw,384px);margin-left:calc(min(90vw,384px)/-2);transform-origin:50% -40px}
+.sign::before,.sign::after{content:"";position:absolute;z-index:-1;top:-90px;width:8px;height:110px;background:var(--ink)}
+.sign::before{left:17%}.sign::after{right:17%}
+.plate{border:26px solid transparent;border-image:url(img/title-sign.png) 62 fill/28px;margin:0;text-align:center}
+.plate>*{margin-inline:-8px}
+h1{margin-block:-9px 0!important;font-size:min(12.4vw,53px);line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
+:lang(zh-Hans) h1{font-size:min(16vw,68px);letter-spacing:.02em}
+.tag{margin-block:3px -7px!important;color:var(--soft);font-weight:900;font-size:min(4.4vw,18.5px);line-height:1.4}
+.sale{margin-top:-7px;text-align:center}
+.sign.hit{animation:swing 1.5s ease-out}
+@keyframes swing{0%,100%{transform:none}12%{transform:rotate(-3.4deg)}30%{transform:rotate(2.6deg)}48%{transform:rotate(-1.7deg)}66%{transform:rotate(1deg)}84%{transform:rotate(-.4deg)}}
+.tongue{position:absolute;z-index:4;right:10px;top:8px;min-width:44px;min-height:36px;padding:.2rem .7rem .25rem;border:3px solid var(--ink);border-radius:9px;background:#fff;font-size:.88rem;font-weight:900;line-height:1.3}
+.tongue::after{content:"";position:absolute;inset:-7px}
+
+.dock{position:relative;z-index:2;padding:16px var(--gut) 24px;background:var(--ply)}
+.talk{display:grid;grid-template-columns:74px 1fr;gap:4px;align-items:end}
+.talk>img{width:74px;height:104px;object-fit:contain;object-position:50% 100%}
+.say{min-height:106px;border:14px solid transparent;border-image:url(img/header-card.png) 46 fill/17px;display:flex;flex-direction:column;justify-content:center}
+.say p{margin-inline:2px;line-height:1.42}
+.stars{height:26px;margin:-3px 0 2px;display:none}
+.stars.on{display:block}
+.fire{display:flex;gap:10px;margin-top:12px}
+#blast{flex:1;height:72px;padding-bottom:10px;border:20px solid transparent;border-width:0 20px;border-image:url(img/push-bar.png) 60 fill/24px;color:#fff;font-size:1.65rem;line-height:1;letter-spacing:.04em;text-shadow:0 3px 0 #7c1a18}
+#blast.off{border-image-source:url(img/push-bar-off.png);text-shadow:0 3px 0 #333b}
+#blast:active{transform:translateY(3px)}
+#ear{flex:none;width:58px;height:58px;align-self:center;border:3px solid var(--ink);border-radius:13px;background:#fff;box-shadow:inset 0 -5px 0 #d9d9df;display:grid;place-items:center}
+#ear svg,.clip svg{width:26px;height:26px;fill:currentColor}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:11px;font-size:.94rem;line-height:1.3}
+.ways span{margin-right:5px}
+.ways i{width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;background:#fff6}
+.ways i.on{background:#d9614c}.ways i.on.best{background:var(--gold)}
+
+/* one street, one press */
+.street{background:var(--deep);color:#fff}
+.street .band{padding-bottom:2rem}
+.clip{position:relative;overflow:hidden;background:#d8b98a}
+.clip video{width:100%}
+.clip button{position:absolute;right:10px;bottom:10px;z-index:2;width:46px;height:46px;border-radius:50%;background:#18202ad9;color:#fff;display:grid;place-items:center}
+.street .clip video{aspect-ratio:780/820}
+.tally{position:absolute;left:var(--gut);top:14px;z-index:1;font-weight:900;font-size:1.2rem;line-height:1;color:var(--gold);text-shadow:0 0 5px var(--ink),0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+.tally b{font-size:3.6rem}
+
+/* what gets in the way */
+.new .row{display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,340px);gap:18px;margin:1.8rem calc(var(--gut)*-1) 0;padding:4px var(--gut) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut)}
+.row li{scroll-snap-align:start}
+.row .clip{border:4px solid var(--ink);border-radius:16px}
+.row .clip video{aspect-ratio:4/3}
+.row h3{margin:.8rem 0 .1rem}
+.row p{line-height:1.45}
+
+/* the last word */
+.end{background:var(--gold);text-align:center;padding-bottom:0}
+.end h2{max-width:14em;margin:0 auto 1.4rem}
+.end img{width:172px;margin:1.6rem auto 0}
+footer{padding:2rem var(--side) 2.8rem;background:var(--ink);color:#d6dde4;font-size:.95rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.7rem}
+footer li a{display:inline-block;padding:.65rem 0}
+footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
+
+@media(min-width:640px){
+.scene{--h:max(clamp(470px,45vw,740px),38.64vw);--mid:.545;height:var(--h)}
+.sign{left:max(3vw,16px);margin:0;width:clamp(284px,35vw,510px);top:30px}
+.plate{border-width:30px 26px;border-image-width:32px}
+h1{font-size:clamp(33px,4.4vw,66px)}
+:lang(zh-Hans) h1{font-size:clamp(44px,5.8vw,86px)}
+.tag{font-size:clamp(14px,1.62vw,24px)}
+.sale{font-size:clamp(14.5px,1.35vw,18px)}
+.dock{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding:16px var(--side) 22px}
+.fire{flex:0 0 min(400px,42%);margin:0}
+.ways{flex:1 0 100%;margin-top:12px}
+.talk{flex:1 1 300px;grid-template-columns:92px 1fr;gap:10px}
+.talk>img{width:92px;height:116px}
+.say{min-height:98px}
+.new .row{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:1.8rem;margin-inline:0;padding-inline:0;overflow:visible}
+}
+@media(min-width:760px){
+.street .clip video{aspect-ratio:1920/560}
+.tally{left:var(--side);top:20px;font-size:1.6rem}.tally b{font-size:5rem}
+}
+@media(min-width:900px){
+.scene{--mid:.507}
+#blast{height:84px;font-size:2rem}
+}
+@media(min-width:1500px){.scene{--mid:.5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="scene">
+<div class="film new" id="film">
+<img src="img/start.jpg" width="1936" height="748" alt="">
+<video id="fall" width="1936" height="748" playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+<button class="col" type="button" aria-pressed="false" style="left:57.46%"><img class="plus" src="img/plus.svg" width="40" height="40" alt=""><img class="charge" src="img/charge.webp" width="96" height="134" alt=""></button>
+<button class="col" type="button" aria-pressed="false" style="left:61.36%"><img class="plus" src="img/plus.svg" width="40" height="40" alt=""><img class="charge" src="img/charge.webp" width="96" height="134" alt=""></button>
+<button class="col" type="button" aria-pressed="false" style="left:65.27%"><img class="plus" src="img/plus.svg" width="40" height="40" alt=""><img class="charge" src="img/charge.webp" width="96" height="134" alt=""></button>
+<svg class="way" id="way" viewBox="-56 -45 112 90" aria-hidden="true"><path d="M-54 0L-5-42V-17H54V17H-5V42Z" fill="#ffce3a" stroke="#18202a" stroke-width="5" stroke-linejoin="round"/></svg>
+</div>
+<button class="tongue" id="tongue" type="button" lang="zh-Hans">中文</button>
+<div class="sign" id="sign">
+<div class="plate"><h1 data-zh="定向爆破">Down It Goes</h1><p class="tag" data-zh="猜它往哪边倒，再按下起爆">Call the fall, then hit BLAST</p></div>
+<p class="sale"><span class="soon" data-zh="即将登陆 iPhone 和 iPad">Coming soon to iPhone and iPad</span></p>
+</div>
+</div>
+<div class="tape"></div>
+<section class="dock" aria-label="Level 1">
+<div class="talk">
+<img id="crew" src="img/crew-ready.webp" width="204" height="288" alt="">
+<div class="say"><svg class="stars" id="stars" viewBox="0 0 90 26" aria-hidden="true"></svg><p id="say" role="status" data-zh="棚子要压扁，盒饭车别碰着。点柱子，放炸药。">Flatten the shed. Spare the lunch truck. Tap a column to place a charge.</p></div>
+</div>
+<div class="fire"><button id="blast" class="off" type="button" data-zh="起爆">BLAST</button><button id="ear" type="button"></button></div>
+<p class="ways" id="ways"></p>
+</section>
+</header>
+
+<section class="street">
+<div class="tape"></div>
+<div class="band">
+<h2 data-zh="一栋撞一栋，整条街跟着倒">One building down, the rest follow</h2>
+<p class="lead" data-zh="第 20 关「全城大扫除」：四份炸药，带倒八件。">Level 20, “City cleanup”. Four charges, eight things down.</p>
+</div>
+<div class="clip" id="street"><video data-src="video/street-wide.mp4" data-small="video/street-phone.mp4" poster="img/street-wide.jpg" data-poster="img/street-phone.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a brick building falls and takes a whole street down with it, 10 seconds, no sound"></video><p class="tally" aria-hidden="true"><b id="n">0</b> <span data-zh="件倒了">down</span></p></div>
+</section>
+<div class="tape"></div>
+
+<section class="band new">
+<h2 data-zh="每过五关，多一样新麻烦">Every five levels, something new gets in the way</h2>
+<ul class="row" id="row" tabindex="0" aria-label="Clips from two levels">
+<li><div class="clip"><video data-src="video/piano.mp4" poster="img/piano.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a piano slides off a roof onto an air cushion, 6 seconds, no sound"></video></div><h3 data-zh="接住钢琴">Piano drop</h3><p data-zh="钢琴只有落在气垫上才没事。">The piano is only safe if it lands on the air cushion.</p></li>
+<li><div class="clip"><video data-src="video/water.mp4" poster="img/water.jpg" muted loop playsinline webkit-playsinline preload="none" aria-label="Gameplay: a water tower bursts and the flood rolls an iron ball into a building, 9 seconds, no sound"></video></div><h3 data-zh="水推着球走">Water power</h3><p data-zh="撞倒水塔，水推着铁球去撞下一栋。">Knock over the tower. The flood rolls the iron ball into the next building.</p></li>
+</ul>
+</section>
+
+<section class="band end">
+<h2 data-zh="楼可不会自己倒">That building won’t drop itself</h2>
+<p><span class="soon" style="background:#fff" data-zh="即将登陆 iPhone 和 iPad">Coming soon to iPhone and iPad</span></p>
+<img src="img/crew-push.webp" width="172" height="288" loading="lazy" alt="">
+</section>
+<div class="tape"></div>
+</main>
+
+<footer>
+<ul>
+<li><a href="https://catoldcui.github.io/topply/" data-zh="支持" data-zh-href="https://catoldcui.github.io/topply/#zh">Support</a></li>
+<li><a href="https://catoldcui.github.io/topply/privacy-en.html" data-zh="隐私政策" data-zh-href="https://catoldcui.github.io/topply/privacy-zh-Hans.html">Privacy Policy</a></li>
+<li><a href="https://catoldcui.github.io/topply/terms-en.html" data-zh="使用条款" data-zh-href="https://catoldcui.github.io/topply/terms-zh-Hans.html">Terms of Use</a></li>
+<li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
+</ul>
+<p data-zh="© 2026 Man Wang。Apple、iPhone、iPad 是 Apple Inc. 在美国和其他国家及地区注册的商标，App Store 是 Apple Inc. 的服务标记。">© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+let zh=false;
+const say=(en,cn)=>zh?cn:en;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- level 1: seven ways to place the charges, seven real recordings from the game ---- */
+const film=$('film'),fall=$('fall'),cols=[...film.querySelectorAll('.col')],way=$('way'),crew=$('crew'),blast=$('blast'),ear=$('ear');
+// plan: [crew at the end, arrow turned by, pale arrow, when it lands, English, Chinese]
+const PLANS={
+100:['puzzled',0,1,.7,'One column isn’t enough. It leaned a little and stayed up.','一根不够。楼歪了一点，还站着。'],
+'001':['puzzled',180,1,.7,'One column isn’t enough. It leaned a little and stayed up.','一根不够。楼歪了一点，还站着。'],
+'010':['puzzled',null,0,.7,'The middle column is gone and the building didn’t even notice.','中间那根没了，楼一动没动。'],
+110:['cheer',0,0,1.75,'Down it goes! The shed is flat and lunch is still being served. That was level 1. There are 99 more.','放倒了！棚子压扁了，盒饭照卖。这是第 1 关，后面还有 99 关。'],
+101:['facepalm',-90,0,1.3,'Straight down, but the rubble got the lunch truck. And the shed is still there.','直直坐下了，可是碎石溅到了盒饭车，棚子也还在。'],
+'011':['facepalm',180,0,1.75,'Wrong way. There goes the lunch truck.','倒反了。盒饭车没了。'],
+111:['facepalm',-90,0,1.1,'All three at once drops it straight down. The rubble got the lunch truck.','三根全炸，楼直直坐下，碎石溅到了盒饭车。']};
+const seen=new Set();
+let plan='000',state='plan',loud=false,words=['Flatten the shed. Spare the lunch truck. Tap a column to place a charge.','棚子要压扁，盒饭车别碰着。点柱子，放炸药。'],timer=0;
+const tell=(en,cn)=>{words=[en,cn];$('say').textContent=say(en,cn)};
+const star=(x,on)=>{let d='';for(let i=0;i<10;i++){const r=i%2?5:11.5,a=Math.PI*(i/5-.5);d+=(i?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(13.6+r*Math.sin(a)).toFixed(1)}return '<path d="'+d+'Z" fill="'+(on?'#ffce3a':'#ddd6c6')+'" stroke="#18202a" stroke-width="2.4" stroke-linejoin="round"/>'};
+$('stars').innerHTML=star(14,1)+star(44,1)+star(74,1);
+function draw(){
+  cols.forEach((c,i)=>{c.setAttribute('aria-pressed',plan[i]=='1');c.setAttribute('aria-label',say(['Left','Middle','Right'][i]+' column',['左边','中间','右边'][i]+'的柱子'))});
+  const p=PLANS[plan],turn=p&&p[1];
+  way.style.display=p&&turn!==null?'block':'none';
+  way.classList.toggle('pale',!!(p&&p[2]));
+  way.firstElementChild.setAttribute('transform','rotate('+(turn||0)+')');
+  blast.textContent=state=='done'?say('AGAIN','再来'):say('BLAST','起爆');
+  blast.classList.toggle('off',state=='run'||state=='plan'&&!p);
+  ear.setAttribute('aria-label',loud?say('Turn sound off','关掉声音'):say('Turn sound on','打开声音'));
+  ear.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/>'+(loud?'<path d="M15.5 8.2a5 5 0 0 1 0 7.6M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M16 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>';
+  const best=seen.has('110');
+  $('ways').innerHTML='<span>'+(seen.size?say(seen.size+' of 7 endings seen','7 种结局，看过 '+seen.size+' 种'):say('7 ways to try. Only one works.','7 种放法，只有一种能过。'))+'</span>'+[...Array(7)].map((_,i)=>'<i class="'+(i<seen.size?'on':'')+(best&&i==0?' best':'')+'"></i>').join('');
+}
+const pose=n=>{crew.src='img/crew-'+n+'.webp'};
+function reset(){
+  clearTimeout(timer);fall.pause();film.classList.remove('go');$('stars').classList.remove('on');state='plan';pose('ready');
+}
+function ready(){const p=PLANS[plan];if(p&&fall.dataset.plan!=plan){fall.dataset.plan=plan;fall.src='video/fall-'+plan+'.mp4';fall.preload='auto';fall.load()}}
+cols.forEach((c,i)=>c.addEventListener('click',()=>{
+  if(state=='run')return;
+  if(state=='done')reset();
+  film.classList.remove('new');
+  plan=plan.slice(0,i)+(plan[i]=='1'?'0':'1')+plan.slice(i+1);
+  const p=PLANS[plan];
+  if(!p)tell('Flatten the shed. Spare the lunch truck. Tap a column to place a charge.','棚子要压扁，盒饭车别碰着。点柱子，放炸药。');
+  else if(p[2])tell('A white arrow means it won’t fall yet. Try one more charge, or hit BLAST and see.','白箭头是说还倒不了。再放一份，或者直接起爆看看。');
+  else if(p[1]===null)tell('No arrow, so it isn’t going anywhere. You can still hit BLAST.','没有箭头，说明它哪边都不倒。想炸也行。');
+  else tell('The yellow arrow shows which way it will go. Happy with that? Hit BLAST.','黄箭头就是它要倒的方向。想好了就按起爆。');
+  ready();draw();
+}));
+function finish(){
+  if(state!='run')return;
+  clearTimeout(timer);
+  const p=PLANS[plan];state='done';seen.add(plan);pose(p[0]);
+  $('stars').classList.toggle('on',plan=='110');
+  tell(p[4],p[5]);draw();
+}
+blast.addEventListener('click',()=>{
+  if(state=='run')return;
+  if(state=='done'){reset();plan='000';tell('Try another way. Tap a column to place a charge.','换一种放法。点柱子，放炸药。');draw();return}
+  const p=PLANS[plan];
+  if(!p){film.classList.add('new');tell('Tap a + on a column first.','先点柱子上的加号。');return}
+  state='run';pose('push');ready();draw();
+  const sign=$('sign');sign.classList.remove('hit');
+  fall.muted=!loud;
+  try{fall.currentTime=0}catch(e){}
+  const show=()=>{
+    fall.removeEventListener('timeupdate',show);
+    film.classList.add('go');
+    setTimeout(()=>pose('ears'),200);
+    if(p[1]!==null&&!p[2])setTimeout(()=>{void sign.offsetWidth;sign.classList.add('hit')},p[3]*1000);
+    clearTimeout(timer);timer=setTimeout(finish,p[3]*1000+1100); // the dust is still settling, but the result is in
+  };
+  fall.addEventListener('timeupdate',show);
+  timer=setTimeout(finish,7000); // the clip never arrived: say how it ends anyway
+  const go=fall.play();
+  if(go)go.catch(()=>{fall.removeEventListener('timeupdate',show);finish()});
+});
+fall.addEventListener('ended',finish);
+ear.addEventListener('click',()=>{loud=!loud;fall.muted=!loud;draw()});
+
+/* ---- clips play while they are on screen ---- */
+const icon={Play:'M7 4l14 8-14 8z',Pause:'M6 4h4v16H6zM14 4h4v16h-4z'},wide=matchMedia('(min-width:760px)');
+const still=calm||navigator.connection?.saveData,clips=[];
+all('.clip',box=>{
+  const v=box.querySelector('video'),b=document.createElement('button');let held=still,near=false;
+  const src=()=>!wide.matches&&v.dataset.small||v.dataset.src;
+  const show=()=>{const s=v.paused?'Play':'Pause';b.setAttribute('aria-label',v.paused?say('Play clip','播放'):say('Pause clip','暂停'));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon[s]+'"/></svg>'};
+  const play=()=>{if(v.dataset.now!=src()){v.dataset.now=src();v.src=src()}const g=v.play();if(g)g.catch(show)};
+  const poster=v.getAttribute('poster');
+  const pick=()=>{v.poster=!wide.matches&&v.dataset.poster||poster;if(v.dataset.now&&v.dataset.now!=src()){v.pause();v.removeAttribute('src');v.dataset.now='';v.load()}show();if(near&&!held)play()};
+  v.muted=true;b.type='button';box.append(b);clips.push(pick);
+  v.addEventListener('play',show);v.addEventListener('pause',show);
+  b.addEventListener('click',()=>{if(v.paused){held=false;play()}else{held=true;v.pause()}});
+  new IntersectionObserver(([e])=>{near=e.isIntersecting;if(!near)v.pause();else if(!held)play()},{threshold:.45}).observe(v);
+});
+wide.addEventListener?.('change',()=>clips.forEach(f=>f()));
+// how many things are down so far in the street clip, in seconds
+const DOWN=[1.86,2.11,2.29,3.21,4.01,4.73,5.71,5.84],sv=$('street').querySelector('video');
+const count=()=>{$('n').textContent=sv.currentTime?DOWN.filter(t=>t<=sv.currentTime).length:8};
+sv.addEventListener('timeupdate',count);
+
+/* ---- two languages: English in the page, Chinese in data-zh ---- */
+all('[data-zh]',e=>{e.dataset.en=e.textContent});
+all('[data-zh-href]',e=>{e.dataset.enHref=e.href});
+function lang(to){
+  zh=to;document.documentElement.lang=zh?'zh-Hans':'en';
+  document.title=zh?'定向爆破：轰隆一声倒一片':'Down It Goes: Boom Puzzle';
+  all('[data-zh]',e=>{e.textContent=zh?e.dataset.zh:e.dataset.en});
+  all('[data-zh-href]',e=>{e.href=zh?e.dataset.zhHref:e.dataset.enHref});
+  $('tongue').textContent=zh?'English':'中文';$('tongue').lang=zh?'en':'zh-Hans';
+  tell(...words);draw();clips.forEach(f=>f());count();
+}
+$('tongue').addEventListener('click',()=>lang(!zh));
+if(ON_SALE)all('.soon',e=>{const a=document.createElement('a');a.className='btn';a.href=STORE;a.rel='noopener';a.dataset.zh='在 App Store 下载定向爆破';a.dataset.en=a.textContent='Down It Goes on the App Store';e.replaceWith(a)});
+lang(location.hash=='#zh'||location.hash!='#en'&&/^zh/i.test(navigator.language||''));
+}
+</script>
+</body>
+</html>
