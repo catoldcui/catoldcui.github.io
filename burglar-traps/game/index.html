@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burglar Trap</title>
+<meta name="description" content="Set the traps, turn off the light and watch one clumsy burglar tumble from trap to trap. A slapstick puzzle game for iPhone. Try a level right here.">
+<link rel="canonical" href="https://catoldcui.github.io/burglar-traps/game/">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#12234e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burglar Trap">
+<meta property="og:title" content="Burglar Trap">
+<meta property="og:description" content="Set the traps. Turn off the light. Watch him fall for every one. Try a level on the page.">
+<meta property="og:url" content="https://catoldcui.github.io/burglar-traps/game/">
+<meta property="og:image" content="https://catoldcui.github.io/burglar-traps/game/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A burglar in a striped shirt flying through a dark house, with the title Burglar Trap">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/house.webp" as="image">
+<style>
+@font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilita-one.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+:root{color-scheme:only light;--ink:#22182b;--sky:#12234e;--lawn:#3c5942;--gold:#ffd140;--ice:#c2ebff;--paper:#fff6e2;--wall:#f0b978;--wall2:#eab06d;--teal:#4c7271;--teal2:#456867;--beam:#b2683e;--red:#e5383b;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1160px)/2);--u:calc(max(min(100vw,(100svh - 156px)*.6857),min(100vw,330px))/720)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--sky);color:var(--ink);font:600 17px/1.55 Nunito,ui-rounded,system-ui,-apple-system,"PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big,.pill,.tags b{font-family:"Lilita One",Nunito,system-ui,"PingFang SC","Hiragino Sans",sans-serif;font-weight:400}
+h2{font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.02;text-wrap:balance}
+h3{font-size:1.5rem;line-height:1.1}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.pill{display:inline-block;padding:.45em .9em .5em;border:3px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);font-size:1.15rem;line-height:1.1;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.lead{max-width:36rem;margin-top:.9rem}
+
+/* the house at night: this is the game's own picture, so everything is measured in the game's units */
+.night{position:relative;overflow:hidden;background:var(--lawn);color:#fff}
+.scene{position:relative;width:calc(720*var(--u));height:calc(1132*var(--u));margin:34px auto 0}
+.scene::before{content:"";position:absolute;z-index:0;top:0;left:calc(-3240*var(--u));width:calc(7200*var(--u));height:calc(1280*var(--u));background:url(img/night.webp) 0 0/calc(1440*var(--u)) calc(1280*var(--u)) repeat-x}
+.scene::after{content:"";position:absolute;z-index:0;bottom:100%;left:-100vw;width:300vw;height:100vh;background:var(--sky)}
+.scene>*{position:absolute}
+.house{left:0;top:0;width:calc(720*var(--u));height:calc(1280*var(--u));max-width:none}
+#film{left:0;top:calc(120*var(--u));width:calc(720*var(--u));height:calc(1000*var(--u));opacity:0;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 3%,#000 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 3%,#000 93%,#0000);mask-composite:intersect}
+.out #film{opacity:1}
+.spots{left:calc(81*var(--u));top:calc(846*var(--u));width:calc(558*var(--u));height:calc(200*var(--u));touch-action:pan-y;cursor:pointer}
+.spots button{position:absolute;bottom:0;width:calc(62*var(--u));height:100%}
+.spots button::before{content:"";position:absolute;left:8%;right:8%;bottom:calc(31*var(--u));height:calc(40*var(--u));border:2px dashed var(--ice);border-radius:7px;background:#c2ebff24;opacity:.85}
+.spots button[aria-checked=true]::before{opacity:0}
+.spots button:focus-visible{outline-offset:-2px;box-shadow:none}
+#rug{left:calc((81 + 62*var(--c,2) - 1.5)*var(--u));top:calc(986*var(--u));width:calc(65*var(--u));height:auto;max-width:none;pointer-events:none;transition:left .16s cubic-bezier(.3,1.5,.6,1);filter:drop-shadow(0 0 5px #c2ebff)}
+.out #rug,.out .spots{visibility:hidden}
+.name{position:absolute;z-index:2;left:0;right:0;top:9px;text-align:center;pointer-events:none}
+h1{font-size:min(15.6vw,5.4rem);line-height:.95;letter-spacing:.005em;color:#fff;-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--ink)}
+h1 span+span{color:var(--gold)}
+.name .pill{margin-top:.35rem;font-size:.98rem;border-width:2px;box-shadow:none}
+.play{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin-top:calc(-62*var(--u));padding:0 var(--gut)}
+#say{min-height:106px;display:flex;flex-direction:column;justify-content:center;font-weight:700;line-height:1.38;text-wrap:pretty}
+#say .big{display:block;font-size:2.5rem;line-height:1;color:var(--gold);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
+#lamp{position:relative;width:76px;height:106px;border:3px solid var(--ink);border-radius:15px;background:#fff3d4;box-shadow:0 6px 0 var(--ink),0 0 34px #ffd14088;transition:box-shadow .2s,background .2s;color:var(--ink)}
+#lamp i{position:absolute;left:50%;top:12px;width:32px;height:60px;margin-left:-16px;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(#ffd140 50%,#d9c9a0 50%)}
+#lamp i::after{content:"";position:absolute;left:3px;right:3px;top:3px;height:25px;border-radius:5px;background:#fff;border:3px solid var(--ink);transition:top .08s}
+#lamp span{position:absolute;left:0;right:0;bottom:6px;font:400 .84rem/1.1 "Lilita One",Nunito,sans-serif;text-align:center}
+.out #lamp{background:#c9bfae;box-shadow:0 6px 0 var(--ink)}
+.out #lamp i{background:#8f8676}
+.out #lamp i::after{top:28px}
+#lamp:active i::after{top:28px}
+.sound{right:calc(8*var(--u));top:calc(236*var(--u));width:44px;height:44px;border-radius:50%;background:#22182b99;color:#fff;display:grid;place-items:center}
+.sound svg,.clip svg{width:24px;height:24px;fill:currentColor}
+.name,.tag,.note{transition:opacity .35s}.out .name,.out .tag,.out .note{opacity:.3}
+.tag{position:relative;z-index:2;padding:1.4rem var(--gut) 0;font-size:1.32rem;font-weight:800;line-height:1.32}
+.note{position:relative;z-index:2;padding:.6rem var(--gut) 2.2rem;max-width:38rem}
+
+/* between floors */
+.beam{height:26px;border-block:3px solid var(--ink);background:radial-gradient(circle at 50% 50%,#e2a067 0 4px,var(--ink) 4.5px 6.5px,#0000 7px) 50% 50%/260px 20px repeat-x,linear-gradient(#c67c4c 40%,var(--beam) 40%)}
+.stones{height:46px;border-top:3px solid var(--ink);background:linear-gradient(90deg,var(--ink) 4px,#0000 4px) 0 0/112px 100%,linear-gradient(#50506f 34%,#40405c 34%)}
+.room{position:relative;padding:clamp(2.8rem,7vw,5.4rem) var(--side)}
+
+/* kitchen: nine traps */
+.kitchen{background:repeating-linear-gradient(90deg,var(--wall) 0 30px,var(--wall2) 30px 60px)}
+.closet{display:grid;gap:1.1rem;margin-top:1.6rem}
+.window{padding:12px;border:3px solid var(--ink);border-radius:12px;background:#fbd9a8;box-shadow:0 7px 0 #a8643a,0 7px 0 3px var(--ink)}
+.clip{position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:5px;background:#191a35}
+.clip video{width:100%;height:auto}
+.clip button{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;background:#22182bcc;color:#fff;display:grid;place-items:center}
+.what{min-height:6.2em;padding:.2rem .1rem 0}
+.what h3{font-size:1.9rem}
+.what p{margin-top:.25rem;max-width:26rem}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shelf button{height:86px;padding:9px 8px 7px;border:3px solid #0000;border-radius:14px;background:#fff6e2b8;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;font-size:.84rem;font-weight:800;line-height:1.1}
+.shelf img{max-height:44px;max-width:74px;width:auto}
+.shelf button[aria-pressed=true]{background:#fff;border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+
+/* line-up */
+.lineup{background:#fff6e2;padding-bottom:0}
+.wall{position:relative;margin:1.8rem calc(var(--side)*-1) 0;padding:0 var(--side);background:repeating-linear-gradient(#0000 0 calc(var(--h)*.25 - 3px),#22182b26 calc(var(--h)*.25 - 3px) calc(var(--h)*.25)) 0 100%/100% var(--h);--h:min(74vw,400px)}
+.men{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;justify-items:center;height:var(--h)}
+.men img{width:auto;height:calc(var(--h)*.93*var(--k))}
+.floor{height:16px;margin:0 calc(var(--side)*-1);background:#d9b88b;border-top:3px solid var(--ink)}
+.who{display:grid;grid-template-columns:1fr;gap:1rem;margin:0 calc(var(--side)*-1);padding:1.3rem var(--side) clamp(2.4rem,6vw,4rem);background:#d9b88b}
+
+/* bedroom: long runs */
+.bedroom{background:repeating-linear-gradient(90deg,var(--teal) 0 30px,var(--teal2) 30px 60px);color:#fff}
+.runs{display:grid;gap:2.4rem;margin-top:1.8rem}
+.runs .clip{border-radius:20px;border-width:4px;aspect-ratio:36/45;max-width:460px;margin-inline:auto}
+.runs video{height:100%;object-fit:cover}
+.runs h3{margin-top:1rem;font-size:1.8rem;color:var(--gold)}
+.runs p{margin-top:.2rem;max-width:30rem}
+
+/* attic: album */
+.attic{background:repeating-linear-gradient(#6d3f3b 0 58px,#5b3233 58px 60px,#67393a 60px 118px,#5b3233 118px 120px);color:#fff;overflow:hidden}
+.photos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin:2.2rem -8px 0}
+.photos figure{padding:6% 6% 0;background:#fffaf0;color:var(--ink);box-shadow:0 5px 14px #0007;transform:rotate(var(--r));transition:transform .2s}
+.photos img{width:100%}
+.photos figcaption{padding:.35em 0 .5em;text-align:center;font:400 clamp(.86rem,3.6vw,1.35rem)/1 "Lilita One",Nunito,sans-serif}
+.attic .lead+.lead{margin-top:.6rem}
+
+/* outside again: levels and seven nights */
+.levels{padding:clamp(2.6rem,6vw,4.4rem) 0 clamp(2rem,4vw,3rem);background:linear-gradient(var(--sky) 60%,#2b4a45)}
+.levels .cols{display:grid;gap:2rem;padding:0 var(--side)}
+.pic{width:min(100%,430px);margin:1rem auto 0;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#000 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#000 90%,#0000);mask-composite:intersect}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1vw,10px);margin:1.4rem 0 .5rem}
+.week li{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 30%,#fff3c4 0 14%,#0000 15%),radial-gradient(circle at 68% 66%,#e2cf93 0 11%,#0000 12%),#f6e6ac;color:var(--ink);font:400 clamp(1.3rem,5.4vw,1.9rem)/1 "Lilita One",Nunito,sans-serif;box-shadow:0 0 18px #f6e6ac55}
+.week+p{font-size:.95rem;color:#c9d2ee}
+.cards{margin-top:1.2rem;border-radius:12px;width:100%}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.6rem;margin-top:2.2rem}
+.tags b{display:block;font-size:1.22rem;line-height:1.15;color:var(--gold)}
+.tags span{display:block;font-size:.97rem;line-height:1.4}
+
+.end{position:relative;height:clamp(360px,58vw,520px);padding:clamp(1.6rem,4vw,3rem) var(--gut) 0;text-align:center;background:linear-gradient(var(--lawn),var(--lawn))}
+.end .pill{margin-top:1.1rem}
+.run{position:absolute;left:0;bottom:22px;width:100%}
+.run div{position:relative;width:min(40vw,210px);aspect-ratio:350/477;animation:go 9s linear infinite}
+.run img{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:0;animation:step .42s steps(1) infinite}
+.run img+img{animation-delay:-.28s}
+.run img+img+img{animation-delay:-.14s}
+@keyframes step{0%{opacity:1}33.4%{opacity:0}}
+@keyframes go{from{transform:translateX(-60vw)}to{transform:translateX(110vw)}}
+footer{background:#1b1430;color:#cdc7dc;padding:2rem var(--side) 2.6rem;font-size:.95rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+footer li a{display:inline-block;padding:.6rem 0}
+footer p{margin-top:.8rem;font-size:.84rem;line-height:1.5;max-width:52rem}
+
+@media(min-width:640px){
+.who{grid-template-columns:repeat(3,1fr);text-align:center}
+.runs{grid-template-columns:1fr 1fr;gap:2rem}
+.photos{gap:22px 20px}
+}
+@media(min-width:900px){
+:root{--u:calc(clamp(640px,100svh,1080px)/1150)}
+.night .stage{display:grid;grid-template-columns:minmax(0,1fr) calc(720*var(--u));column-gap:2vw;padding:0 max(3vw,(100vw - 1320px)/2) 0 max(5vw,(100vw - 1240px)/2);grid-template-rows:auto auto auto 1fr;align-items:start}
+.scene{grid-column:2;grid-row:1/5;margin:0;height:calc(1150*var(--u))}
+.name{position:relative;grid-column:1;grid-row:1;top:auto;text-align:left;padding-top:calc(205*var(--u))}
+h1{font-size:calc(158*var(--u))}
+h1 span{display:block}
+.name .pill{margin-top:1rem;font-size:1.2rem;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+.tag{grid-column:1;grid-row:2;padding:1.1rem 0 0;font-size:1.5rem;max-width:26rem}
+.note{grid-column:1;grid-row:4;padding:1.3rem 0 0;max-width:30rem;font-size:.95rem;color:#c9d2ee}
+.play{grid-column:1;grid-row:3;margin-top:calc(46*var(--u));padding:0;grid-template-columns:auto 1fr;gap:22px;max-width:560px}
+#lamp{order:-1}
+#lamp{width:92px;height:132px}
+#lamp i{width:38px;height:76px;margin-left:-19px;top:16px}
+#lamp i::after{height:32px}
+.out #lamp i::after,#lamp:active i::after{top:35px}
+#lamp span{font-size:.98rem;bottom:8px}
+#say{font-size:1.12rem;min-height:138px}
+#say .big{font-size:3.6rem}
+.closet{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1.4rem 2.6rem;margin-top:2.2rem}
+.window{grid-row:1/3}
+.shelf button{height:104px;font-size:.95rem}
+.shelf img{max-height:58px;max-width:104px}
+.photos{grid-template-columns:repeat(5,1fr);margin-inline:0}
+.levels .cols{grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.pic{width:min(100%,460px);margin-left:-3%}
+.bedroom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:3rem;align-items:center}
+.bedroom .runs{margin:0}
+}
+@media(max-width:899px){.photos figure:nth-child(n+10){display:none}}
+@supports not (height:1svh){:root{--u:calc(max(min(100vw,(100vh - 230px)*.6857),min(100vw,330px))/720)}@media(min-width:900px){:root{--u:calc(max(640px,min(100vh,1080px))/1150)}}}
+@media(prefers-reduced-motion:reduce){.run div{animation:none;transform:translateX(30vw)}.run img{animation:none}.run img:first-child{opacity:1}#rug{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="night" id="top">
+<div class="stage">
+<div class="name"><h1><span>Burglar</span> <span>Trap</span></h1><p class="pill" data-store data-t="soon">Coming soon for iPhone</p></div>
+<div class="scene">
+<img class="house" src="img/house.webp" width="1296" height="2304" alt="A dark three-floor house, cut open. A burglar with a flashlight waits at the front door. Marbles lie by the stairs, a paint can hangs on the second floor, and he is after the vase.">
+<div class="spots" role="radiogroup" aria-label="Where the spring rug goes"></div>
+<img id="rug" src="img/rug.webp" width="325" height="145" alt="">
+<video id="film" width="720" height="1000" muted playsinline preload="none" aria-hidden="true"></video>
+<button class="sound" type="button" aria-pressed="false" aria-label="Sound"></button>
+</div>
+<div class="play">
+<div id="say" aria-live="polite"><span data-t="ask">One spring rug left. Slide it along the ground floor, then turn off the light.</span></div>
+<button id="lamp" type="button" aria-label="Lights out"><i></i><span data-t="lamp">Lights out</span></button>
+</div>
+<p class="tag" data-t="tag">Set the traps. Turn off the light. Watch him fall for every one.</p>
+<p class="note" data-t="note">This is level 4 of the real game. There’s no luck after lights-out: the same setup always ends the same way.</p>
+</div>
+</header>
+<div class="stones"></div>
+
+<section class="room kitchen">
+<h2 data-t="traps">Nine things to leave lying around</h2>
+<p class="lead" data-t="traps2">Each one knocks him somewhere else. Line them up so he tumbles out of one and straight into the next.</p>
+<div class="closet">
+<div class="window"><div class="clip" id="demo"><video width="800" height="600" muted playsinline preload="none"></video></div></div>
+<div class="what" aria-live="polite"><h3></h3><p></p></div>
+<div class="shelf"></div>
+</div>
+</section>
+<div class="beam"></div>
+
+<section class="room lineup">
+<h2 data-t="men">The usual suspects</h2>
+<div class="wall"><div class="men">
+<img src="img/fat-freeze.webp" width="229" height="467" style="--k:.96" loading="lazy" alt="A round burglar in a red striped shirt and a blue bobble hat">
+<img src="img/thin-freeze.webp" width="177" height="481" style="--k:1" loading="lazy" alt="A lanky burglar in a teal striped sweater and a yellow nightcap">
+<img src="img/small-freeze.webp" width="270" height="446" style="--k:.56" loading="lazy" alt="A short bearded burglar in a black striped shirt and a green cap">
+</div></div>
+<div class="floor"></div>
+<ul class="who">
+<li><h3 data-t="fat">The round one</h3><p data-t="fat2">Comes through the front door on tiptoe. Leaves through it on his back.</p></li>
+<li><h3 data-t="thin">The lanky one</h3><p data-t="thin2">Same job, longer legs. Sometimes climbs in through an upstairs window.</p></li>
+<li><h3 data-t="small">The short one</h3><p data-t="small2">Walks right under a hanging paint can. Make him hop first.</p></li>
+</ul>
+</section>
+<div class="beam"></div>
+
+<section class="room bedroom">
+<h2 data-t="runs">Then it gets worse for him</h2>
+<ul class="runs">
+<li><div class="clip"><video src="video/two.mp4" poster="img/two.webp" width="720" height="900" muted playsinline loop preload="none" aria-label="Two burglars knock each other around a dark house for 28 hits in a row"></video></div><h3 data-t="two">28 hits in a row</h3><p data-t="two2">Two burglars, one house. Knock one into the other and both hits count.</p></li>
+<li><div class="clip"><video src="video/yard.mp4" poster="img/yard.webp" width="720" height="900" muted playsinline loop preload="none" aria-label="A burglar flies out of a window, bounces on a trampoline and comes back in through the window above"></video></div><h3 data-t="yard">Out one window, in the next</h3><p data-t="yard2">There’s a trampoline out back. He leaves through the second floor and comes back in through the third.</p></li>
+</ul>
+</section>
+<div class="beam"></div>
+
+<section class="room attic">
+<h2 data-t="album">His worst moments, framed</h2>
+<p class="lead" data-t="album2">Scare him off and the Scream Album keeps a photo from your longest chain. Tap one to watch that run again.</p>
+<p class="lead" data-t="album3">You can also turn a winning run into a short video and send it to someone who’ll laugh.</p>
+<div class="photos"></div>
+</section>
+<div class="beam"></div>
+
+<section class="levels" style="color:#fff">
+<div class="cols">
+<div><h2 data-t="levels">18 levels, one house to guard</h2>
+<p class="lead" data-t="levels2">Ten in the house and eight in the backyard. The first few are open from the start. The Full Version opens the rest, and Seven Nights.</p>
+<img class="pic" src="img/levels.webp" width="1080" height="1618" loading="lazy" alt="The level page: a house with ten numbered windows, seven of them lit and a burglar waving from the eighth, and eight wooden signs in the yard"></div>
+<div><h2 data-t="nights">Can you hold seven nights?</h2>
+<p class="lead" data-t="nights2">A week of break-ins, one a night. Before each one you pick one new thing out of three for your house. Lose a night and the week starts over.</p>
+<ol class="week" aria-label="Hits in a row needed each night"><li>3</li><li>4</li><li>5</li><li>5</li><li>6</li><li>6</li><li>7</li></ol>
+<p data-t="nights3">Hits in a row it takes to scare him off, from the first night to the last.</p>
+<img class="cards" src="img/cards.webp" width="1392" height="234" loading="lazy" alt="Three cards to choose from: Trapdoor, Add Window and Armor">
+<ul class="tags">
+<li><b data-t="f1">For iPhone</b><span data-t="f1b">iOS 16 or later</span></li>
+<li><b data-t="f2">Six languages</b><span data-t="f2b">English, French, German, Japanese, Simplified and Traditional Chinese</span></li>
+<li><b data-t="f3">Stuck?</b><span data-t="f3b">Ask for a hint after a few misses, or skip the level and come back.</span></li>
+<li><b data-t="f4">No account</b><span data-t="f4b">Play offline. Your progress stays on your iPhone.</span></li>
+</ul></div>
+</div>
+</section>
+
+<section class="end night">
+<h2 data-t="end">He’ll be back tomorrow night</h2>
+<p class="pill" data-store data-t="soon">Coming soon for iPhone</p>
+<div class="run" aria-hidden="true"><div><img src="img/fat-run1.webp" width="386" height="431" loading="lazy" alt=""><img src="img/fat-run2.webp" width="372" height="409" loading="lazy" alt=""><img src="img/fat-run3.webp" width="350" height="477" loading="lazy" alt=""></div></div>
+</section>
+</main>
+<footer>
+<ul>
+<li><a href="../index.html" data-t="support">Support</a></li>
+<li><a href="../privacy-en.html" data-t="privacy">Privacy Policy</a></li>
+<li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
+</ul>
+<p>© 2026 Man Wang. Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+</footer>
+
+<script>
+{
+// Once the game is on the App Store, put its address here. Both "Coming soon" labels turn into buttons.
+const STORE='';
+// Other languages: add a file such as lang/zh-Hans.json with the same keys as the data-t marks and T below, then name it here.
+// The page picks one by the visitor's own language settings. The address stays the same.
+const LANGS=[];
+
+const T={
+ lamp:'Lights out',ask:document.querySelector('[data-t=ask]').textContent,
+ store:'Get it on the App Store',hits:'{n} hits',hit:'1 hit',
+ won:'Five in a row scares him off. One spot gets 16. Can you find it?',top:'You found the best spot on the floor. The worst one, if you’re him.',
+ lost:'Then he found his feet and took the vase. It takes 5 in a row to scare him off.',
+ sound:'Sound',play:'Play clip',pause:'Pause clip',
+ traps:{
+  marbles:['Marbles','He slides straight ahead and sets off whatever he hits.'],
+  bucket:['Paint can','Meets him face first and smacks him back three spaces.'],
+  spring:['Spring rug','Throws him up a floor. Crashing through the ceiling counts too.'],
+  board:['Skateboard','Rolls him over traps and stairs until something hard gets in the way.'],
+  hatch:['Trapdoor','Drops him straight down to the same spot one floor below.'],
+  flour:['Flour sack','Blinds him. He turns around and runs until he hits something.'],
+  fist:['Punch box','Knocks him three spaces, whichever way you point it.'],
+  decoy:['Decoy','He goes for it first. One touch and it flings him back.'],
+  snap:['Mousetrap','Grabs his foot. He hops three spaces and sets off whatever he lands on.']}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+const icon=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
+const PLAY='M7 4l14 8-14 8z',PAUSE='M6 4h4v16H6zM14 4h4v16h-4z',ON='M4 9v6h4l5 4V5L8 9zm11.5-1.2v8.4a4.5 4.5 0 0 0 0-8.4zm0-4v2.1a6.5 6.5 0 0 1 0 12.2v2.1a8.5 8.5 0 0 0 0-16.4z',OFF='M4 9v6h4l5 4V5L8 9zm17 .4L19.600 8l-2.600 2.600L14.400 8 13 9.400l2.600 2.600-2.600 2.600L14.400 16l2.600-2.600 2.600 2.600 1.400-1.400-2.600-2.600z';
+
+// ---------- the level at the top ----------
+// Each spot plays a recording of the game with the rug in that spot. cue: [seconds, hits so far]
+const RUNS={"0":{best:16,win:true,cue:[[0.3,1],[0.73,2],[1.37,3],[1.77,4],[2.1,5],[2.47,6],[3.17,7],[4.27,8],[4.87,9],[5.73,10],[6.07,11],[6.33,12],[6.9,13],[7.97,14],[8.6,15],[9.97,16]]},"1":{best:11,win:true,cue:[[0.6,1],[1.03,2],[1.17,3],[1.57,4],[1.9,5],[2.27,6],[2.97,7],[4.07,8],[4.67,9],[5.37,10],[6.2,11]]},"2":{best:8,win:true,cue:[[0.9,1],[1.3,2],[1.93,3],[3.03,4],[3.63,5],[4.2,6],[4.53,7],[5.67,8]]},"3":{best:2,win:false,cue:[[1.2,1],[2.8,0],[6.5,1],[7.0,2],[8.27,0],[8.47,1],[8.53,2],[8.6,0]]},"4":{best:7,win:true,cue:[[1.5,1],[1.9,2],[3.1,0],[6.63,1],[7.0,2],[7.33,3],[7.97,4],[9.03,5],[9.67,6],[11.0,7]]},"6":{best:3,win:false,cue:[[1.8,1],[2.17,2],[2.93,3],[5.37,0],[7.0,1],[7.03,2],[7.13,0],[7.43,1],[7.5,2],[7.57,0]]},"7":{best:3,win:false,cue:[[1.8,1],[2.3,2],[3.07,3],[5.5,0],[7.6,1],[7.67,2],[7.73,0]]},"8":{best:4,win:false,cue:[[1.8,1],[2.43,2],[2.77,3],[3.53,4],[5.9,0],[8.1,1],[8.17,2],[8.23,0]]}};
+const NEED=5,scene=$('.night'),film=$('#film'),say=$('#say'),spots=$('.spots'),lamp=$('#lamp'),sound=$('.sound');
+let spot=2,on=false,timer=0;
+const line=(big,small)=>{say.replaceChildren();if(big){const b=document.createElement('b');b.className='big';b.textContent=big;say.append(b)}if(small){const s=document.createElement('span');s.textContent=small;say.append(s)}};
+const count=n=>n===1?T.hit:T.hits.replace('{n}',n);
+const file=c=>'video/rug-'+c+'.mp4';
+const put=c=>{if(on||c===spot&&film.dataset.c==c)return;spot=c;scene.style.setProperty('--c',c);for(const b of spots.children){const me=+b.dataset.c===c;b.setAttribute('aria-checked',me);b.tabIndex=me?0:-1}};
+const fetchFilm=()=>{if(film.dataset.c!=spot){film.dataset.c=spot;film.src=file(spot);film.preload='auto';film.load()}};
+for(const c of Object.keys(RUNS).map(Number)){const b=document.createElement('button');b.type='button';b.dataset.c=c;b.setAttribute('role','radio');b.setAttribute('aria-label',String(c<5?c+1:c));b.style.left='calc('+62*c+'*var(--u))';spots.append(b)}
+put(2);
+const near=x=>{const r=spots.getBoundingClientRect(),at=(x-r.left)/r.width*9-.5;return[...spots.children].map(b=>+b.dataset.c).reduce((a,c)=>Math.abs(c-at)<Math.abs(a-at)?c:a)};
+let held=false;
+spots.addEventListener('pointerdown',e=>{held=true;put(near(e.clientX))});
+addEventListener('pointermove',e=>{if(held)put(near(e.clientX))});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{if(held){held=false;fetchFilm()}});
+spots.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!d)return;e.preventDefault();const all=[...spots.children],i=all.findIndex(b=>+b.dataset.c===spot);const b=all[(i+d+all.length)%all.length];put(+b.dataset.c);b.focus();fetchFilm()});
+const lights=()=>{on=false;scene.classList.remove('out');cancelAnimationFrame(timer)};
+const tick=()=>{if(!on)return;const cue=RUNS[spot].cue,t=film.currentTime;let n=0;for(const[s,k]of cue)if(t>=s)n=k;const s=n?count(n):'';if(say.dataset.n!==s){say.dataset.n=s;line(s||'…')}timer=requestAnimationFrame(tick)};
+const over=()=>{const r=RUNS[spot];lights();say.dataset.n='';line(count(r.best),r.best===16?T.top:r.win?T.won:T.lost)};
+film.addEventListener('ended',over);
+film.addEventListener('playing',()=>{if(on){scene.classList.add('out');cancelAnimationFrame(timer);tick()}});
+film.addEventListener('error',()=>{if(on){lights();line('',T.ask)}});
+lamp.addEventListener('click',()=>{if(on){film.pause();over();return}on=true;fetchFilm();film.currentTime=0;line('…');film.play().catch(()=>{lights();line('',T.ask)})});
+const mute=()=>{sound.innerHTML=icon(film.muted?OFF:ON);sound.setAttribute('aria-pressed',!film.muted)};
+sound.addEventListener('click',()=>{film.muted=!film.muted;mute()});mute();
+addEventListener('load',()=>{if(!navigator.connection?.saveData)setTimeout(fetchFilm,600)});
+
+// ---------- clips that play while they are on screen ----------
+const wire=(box,after)=>{const v=box.querySelector('video'),b=document.createElement('button');let hold=calm;b.type='button';box.append(b);
+ const show=()=>{b.innerHTML=icon(v.paused?PLAY:PAUSE);b.setAttribute('aria-label',v.paused?T.play:T.pause)};
+ const go=()=>v.play().catch(show);
+ v.controls=false;show();v.addEventListener('play',show);v.addEventListener('pause',show);
+ b.addEventListener('click',()=>{if(v.paused){hold=false;go()}else{hold=true;v.pause()}});
+ let seen=false;new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(!seen)v.pause();else if(!hold)go()},{threshold:.45}).observe(v);
+ return{v,go:()=>{if(seen&&!hold)go()},free:()=>{hold=false}}};
+$$('.runs .clip').forEach(b=>wire(b));
+
+// ---------- the trap shelf ----------
+const names=Object.keys(T.traps),shelf=$('.shelf'),demo=wire($('#demo'));let now='',picked=false,rounds=0;
+const show=(k,byHand)=>{now=k;rounds=0;if(byHand){picked=true;demo.free()}
+ $('.what h3').textContent=T.traps[k][0];$('.what p').textContent=T.traps[k][1];
+ for(const b of shelf.children)b.setAttribute('aria-pressed',b.dataset.k===k);
+ demo.v.poster='img/c-'+k+'.webp';demo.v.src='video/t-'+k+'.mp4';demo.go();if(byHand)demo.v.play().catch(()=>{})};
+demo.v.addEventListener('ended',()=>{rounds++;if(!picked&&rounds>1)show(names[(names.indexOf(now)+1)%names.length]);else{demo.v.currentTime=0;demo.go()}});
+for(const k of names){const b=document.createElement('button');b.type='button';b.dataset.k=k;const i=new Image;i.src='img/t-'+k+'.webp';i.alt='';i.loading='lazy';b.append(i,T.traps[k][0]);b.addEventListener('click',()=>show(k,true));shelf.append(b)}
+show('marbles');
+
+// ---------- album ----------
+const PHOTOS=[["photo-09.webp",28,-3],["photo-05.webp",16,2],["photo-17.webp",9,-1.5],["photo-13.webp",11,3],["photo-04.webp",16,-2],["photo-03.webp",7,2.5],["photo-08.webp",11,-3],["photo-18.webp",21,1.5],["photo-10.webp",15,-2],["photo-11.webp",6,3]];
+for(const[f,n,r]of PHOTOS){const g=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.src='img/'+f;i.width=i.height=340;i.loading='lazy';i.alt='';c.textContent=count(n);g.style.setProperty('--r',r+'deg');g.append(i,c);$('.photos').append(g)}
+
+// ---------- store button and other languages ----------
+const finish=()=>{if(STORE)for(const p of $$('[data-store]')){const a=document.createElement('a');a.className=p.className;a.href=STORE;a.textContent=T.store;p.replaceWith(a)}};
+const lang=LANGS.length&&(navigator.languages||[]).map(l=>/^zh/.test(l)?(/hant|tw|hk|mo/i.test(l)?'zh-Hant':'zh-Hans'):l.slice(0,2)).find(l=>l==='en'||LANGS.includes(l));
+if(lang&&lang!=='en')fetch('lang/'+lang+'.json').then(r=>r.json()).then(d=>{Object.assign(T,d.script);document.documentElement.lang=lang;for(const e of $$('[data-t]'))if(d.page[e.dataset.t])e.textContent=d.page[e.dataset.t];for(const b of shelf.children)b.lastChild.textContent=T.traps[b.dataset.k][0];show(now);[...$('.photos').children].forEach((g,i)=>g.lastChild.textContent=count(PHOTOS[i][1]));finish()}).catch(finish);else finish();
+}
+</script>
+</body>
+</html>
