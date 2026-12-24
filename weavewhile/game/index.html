@@ -4,111 +4,499 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weavewhile: Idle Weaving</title>
-<meta name="description" content="A calm idle game about a loom, a workshop and one large piece of work. The loom keeps weaving while you're away.">
+<meta name="description" content="An idle game about a wooden loom, and it has an ending. Weave patterned cloth, cut it into scarves, coats and rugs, and work toward a masterpiece. For iPhone and iPad.">
 <link rel="canonical" href="https://catoldcui.github.io/weavewhile/game/">
-<meta name="theme-color" content="#2d241e">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#432a1d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Weavewhile">
-<meta property="og:description" content="The loom keeps weaving while you're away.">
+<meta property="og:title" content="Weavewhile: Idle Weaving">
+<meta property="og:description" content="An idle game with an ending. The loom keeps weaving while you're away. For iPhone and iPad.">
 <meta property="og:url" content="https://catoldcui.github.io/weavewhile/game/">
-<meta property="og:image" content="https://catoldcui.github.io/weavewhile/game/img/icon.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://catoldcui.github.io/weavewhile/game/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wooden loom weaving rosette cloth, with the title Weavewhile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="preload" href="fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--deep:#1e1713;--bg:#2d241e;--panel:#3e2e24;--wood:#8a623e;--wood-dk:#6e4a30;--cream:#efe6d2;--muted:#cdc2ac;--gold:#d49e2a;--indigo:#2a3e78;--madder:#b0322c}
-*{box-sizing:border-box}
+@font-face{font-family:"Jersey 15";font-display:swap;src:url(fonts/jersey-15.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-weight:400;font-display:swap;src:url(fonts/noto-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-weight:700;font-display:swap;src:url(fonts/noto-sans-700.woff2) format("woff2")}
+:root{color-scheme:only light;--cream:#efe6d2;--brown:#563828;--ink:#2d1c13;--soft:#6a4632;--indigo:#2a3e78;--red:#b0322c;--gold:#d49e2a;--night:#241812;--pale:#e3cbad;--gut:max(5vw,20px);--side:max(var(--gut),(100vw - 1120px)/2);--c:6px;--p:3px;--dot:3px}
+*{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;position:relative;overflow-x:hidden;color:var(--cream);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;background:var(--bg)}
-body::before{content:"";position:absolute;inset:0 0 auto 0;height:560px;pointer-events:none;opacity:.22;background:
-repeating-linear-gradient(45deg,#eddbb7 0 6px,#c64938 6px 12px);
--webkit-mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 35%,transparent 100%)}
-.beam{position:relative;height:14px;background:linear-gradient(180deg,#a87a4c,var(--wood) 40%,var(--wood-dk));box-shadow:0 3px 0 var(--deep)}
-main,footer{position:relative;max-width:64rem;margin:0 auto;padding:0 1.1rem}
-a{color:var(--gold)}
-a:focus-visible,.shots:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:6px}
-.hero{text-align:center;padding-top:2.4rem}
-h1{margin:0;font-size:clamp(2.8rem,12vw,4.6rem);line-height:1.05;font-weight:800;letter-spacing:.02em;color:var(--cream);text-shadow:4px 4px 0 var(--deep),0 0 24px #1e171399}
-.sub{margin:.9rem 0 0;font-size:1.3rem;font-weight:700;letter-spacing:.01em;color:var(--cream);text-shadow:2px 2px 0 var(--deep)}
-.get{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem 1.1rem;max-width:36rem;margin:1.5rem auto 0;padding:1rem 1.2rem;border:2px solid var(--wood);border-radius:14px;background:#1e1713e6;box-shadow:0 6px 0 #1e171380}
-.icon{width:88px;height:88px;border-radius:22.37%;box-shadow:0 4px 14px #0008;image-rendering:pixelated}
-.get-text{text-align:left;line-height:1.35}
-.get-text strong{display:block}
-.get-text span{color:var(--muted);font-size:.92rem}
-.btn{display:inline-block;min-height:48px;padding:.75rem 1.4rem;border-radius:10px;background:var(--gold);color:var(--deep);font-weight:800;line-height:1.3;text-decoration:none;box-shadow:0 4px 0 var(--wood-dk),0 6px 18px #0006}
-.btn:hover{background:#e2b445}
-.shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,250px);gap:14px;margin:2.2rem -1.1rem 0;padding:.4rem 1.1rem 1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.1rem}
-.shots figure{margin:0;scroll-snap-align:start}
-.shots img{display:block;width:100%;height:auto;border-radius:14px;border:3px solid var(--wood);box-shadow:0 10px 26px #000a}
-.about{max-width:42rem;margin:1.6rem auto 0}
-.about h2{margin:0 0 .4rem;font-size:1.25rem;color:var(--gold)}
-.about p{margin:.6rem 0}
-.about ul{margin:.6rem 0;padding-left:1.2rem}
-.about li{margin:.35rem 0}
-.about li::marker{color:var(--gold)}
-.links{max-width:42rem;margin:2rem auto 0;padding-top:1.3rem;border-top:1px solid #8a623e80;display:grid;gap:1.1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
-.links h2{margin:0 0 .3rem;font-size:1rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.links ul{list-style:none;margin:0;padding:0}
-.links li{margin:.1rem 0}
-.links a{display:inline-block;padding:.35rem 0;word-break:break-all}
-footer{padding-top:2rem;padding-bottom:3rem;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center}
-footer p{margin:.4rem auto;max-width:42rem}
-@media(min-width:900px){
-.hero{padding-top:3.4rem}
-.sub{font-size:1.55rem}
-.shots{grid-auto-columns:1fr;overflow:visible;margin:2.6rem 0 0;padding:.4rem 0 1rem;max-width:62rem;margin-inline:auto}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--night);color:var(--ink);font:400 17px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+h1,h2,h3,.num,.btn,.big{font-family:"Jersey 15","Noto Sans",system-ui,sans-serif;font-weight:400}
+h2{font-size:clamp(2.5rem,7vw,4rem);line-height:.88;text-wrap:balance}
+h3{font-size:1.75rem;line-height:1.05}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.px{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+.btn{display:inline-block;padding:.6rem .8rem .65rem;border:12px solid transparent;border-image:url(img/btn-gold.webp) 36 fill/12px;color:var(--ink);font-size:1.5rem;line-height:1.05;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.lead{max-width:38rem;margin-top:1rem}
+.fine{font-size:.94rem}
+
+/* the workshop: shelf, name, loom */
+.room{position:relative;background:#432a1d url(img/wall.webp) 50% 0/426px auto;color:var(--cream);text-align:center}
+.shelf{position:relative;height:124px;background:url(img/shelf.webp) calc(50% + 97px) 0/576px auto no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px)),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent calc(50% - 290px),#000 calc(50% - 170px),#000 calc(50% + 250px),transparent calc(50% + 385px)),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.room::before{content:"";position:absolute;inset:0 0 auto;height:min(70vh,620px);background:radial-gradient(ellipse 46% 62% at 50% 30%,#e8963a42,transparent)}
+.name{position:relative;padding:0 var(--gut) 1.5rem}
+h1{font-size:clamp(3.4rem,20vw,9.5rem);line-height:.8;text-shadow:.03em .03em 0 var(--night),.06em .06em 0 var(--night)}
+.tag{margin:.9rem 0 1.1rem;font-size:1.25rem;font-weight:700;line-height:1.3}
+.name .fine{margin-top:.6rem;color:var(--pale)}
+.loom{position:relative}
+.beam,.roller{position:relative;z-index:2;height:34px;background:url(img/beam.webp) 50% 0/auto 100%;box-shadow:0 5px 0 #0005}
+.roller{height:30px;background-image:url(img/roller.webp)}
+.shed{position:relative;height:calc(var(--c)*50);overflow:hidden;background:linear-gradient(90deg,#cdc2ac 50%,var(--brown) 0) 50% 0/calc(var(--c)*2) 100%}
+.shed::before{content:"";position:absolute;inset:calc(var(--c)*2) 0 auto;height:calc(var(--c)*3);background:linear-gradient(var(--red) 33.4%,transparent 0 66.6%,var(--red) 0);opacity:.9}
+.shed::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--c)*2.4);background:linear-gradient(#1e1713a0,transparent)}
+.cloth{position:absolute;left:0;right:0;bottom:0;height:calc(var(--c)*40);background:url(img/still.png) 50% 0/calc(var(--c)*32) auto repeat-x}
+.cloth.on{background:none}
+#cloth{position:absolute;bottom:0;max-width:none}
+#shuttle{position:absolute;left:0;top:calc(var(--c)*6.6);width:calc(var(--c)*13);max-width:none;height:auto;filter:drop-shadow(0 3px 0 #0006);will-change:transform}
+.hold{position:absolute;right:12px;bottom:12px;z-index:3;width:46px;height:46px;padding:0;border:0;border-radius:8px;background:#1e1713d9;color:var(--cream);cursor:pointer;display:grid;place-items:center}
+.hold svg,.clip svg{width:24px;height:24px;fill:currentColor}
+
+/* weave next */
+.next{padding:1.2rem 8px 1.8rem;background:linear-gradient(#0000,#0006)}
+.panel{max-width:840px;margin:auto;padding:.7rem .6rem .8rem;border:16px solid transparent;border-image:url(img/panel.webp) 52 fill/16px;text-align:left}
+.panel h2{font-size:2.1rem}
+.panel>p{margin:.15rem 0 .9rem;color:var(--pale);line-height:1.45}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts+.opts{margin-top:14px;display:flex;flex-wrap:wrap}
+.opts button{min-height:46px;padding:0;border:0;background:none;cursor:pointer;font-size:.88rem;line-height:1.2;color:#fff6e4;text-align:center}
+.motif button{display:flex;flex-direction:column}.motif span{align-self:center}
+.motif i{display:block;width:100%;height:66px;margin-bottom:5px;border:3px solid #1e1713;outline:3px solid transparent;background:var(--cream) 50% 50%;image-rendering:pixelated}
+.motif button[aria-pressed=true] i{border-color:var(--cream);outline-color:var(--gold)}
+.dye button{padding:0 .5rem;border:9px solid transparent;border-image:url(img/btn-wood.webp) 34 fill/9px;min-height:44px}
+.dye button[aria-pressed=true]{border-image-source:url(img/btn-sel.webp);color:var(--ink)}
+.dye i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:2px solid #1e1713}
+.motif button:hover i{filter:brightness(1.06)}
+
+/* everything below hangs off the loom as one long cloth */
+.fringe+*{position:relative}
+.cloth-page{position:relative;padding:clamp(3.2rem,7vw,5.6rem) var(--side);background:url(img/edge-slim.png) 0 0/calc(var(--p)*4) auto repeat-y,url(img/edge-slim-r.png) 100% 0/calc(var(--p)*4) auto repeat-y,var(--cream);image-rendering:pixelated}
+.cloth-page .btn,.cloth-page .phone{image-rendering:auto}
+.woven{height:calc(var(--p)*18);background:var(--cream) url(img/band-key.png) 50% 0/calc(var(--p)*8) auto repeat-x;image-rendering:pixelated}
+.woven.d{height:calc(var(--p)*30);background-image:url(img/band-diamond.png);background-size:calc(var(--p)*12) auto}
+.woven.r{height:calc(var(--p)*37);background-image:url(img/band-rosette.png);background-size:calc(var(--p)*32) auto}
+.woven.t{height:calc(var(--p)*24);background-image:url(img/band-twill.png);background-size:calc(var(--p)*6) auto}
+.pieces{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:26px 24px;margin-top:2.4rem}
+.pieces img,.coats img,#master{width:calc(var(--w)*var(--p));max-width:none;height:auto;image-rendering:pixelated}
+.coats img{--w:40;--p:2px}#master{--w:140;--p:2px}
+.pieces figcaption{margin-top:.6rem;font-weight:700;text-align:center;line-height:1.3}
+.plan{margin-top:clamp(3rem,6vw,4.6rem)}
+.plan h3,.pair h3{font-size:clamp(2rem,5vw,2.6rem)}
+.strip{display:grid;grid-template-columns:40fr 72fr 8fr;gap:8px;margin-top:1.4rem;line-height:1.25;font-weight:700}
+.strip img{width:100%;height:auto;margin-bottom:.6rem;outline:3px solid var(--ink);image-rendering:pixelated}
+.strip b{display:block;font:400 1.9rem/1 "Jersey 15","Noto Sans",sans-serif}
+.strip li:last-child{display:grid;justify-items:end;white-space:nowrap;text-align:right}
+.pair{display:grid;gap:2.6rem;margin-top:3rem}
+.pair li{display:grid;gap:1.2rem;justify-items:center;text-align:center}
+.pair p{max-width:22rem;margin:.4rem auto 0}
+.phone{width:min(74vw,290px);padding:9px;border-radius:40px;background:#120c09;box-shadow:0 0 0 3px #6e4a30 inset,0 18px 0 -6px #0003}
+.clip{position:relative;overflow:hidden;border-radius:31px;background:var(--night)}
+.clip video{width:100%;height:auto;aspect-ratio:9/16}
+.clip button{position:absolute;right:10px;bottom:10px;min-width:48px;height:48px;padding:0 11px;border:0;border-radius:8px;background:#1e1713e6;color:var(--cream);cursor:pointer;display:flex;align-items:center;gap:.5rem;font-weight:700}
+
+/* 2,016 cloths */
+.wall{position:relative;display:grid;place-items:center;min-height:calc(var(--w)*201);--w:3px;background:var(--night) url(img/wall.png) 50% 50%/calc(var(--w)*560) auto repeat-x;image-rendering:pixelated;padding:3rem 1rem}
+.plaque{max-width:35rem;padding:1.1rem 1.2rem 1.2rem;border:18px solid transparent;border-image:url(img/panel.webp) 56 fill/18px;color:var(--cream);text-align:center;image-rendering:auto}
+.big{display:block;font-size:clamp(5rem,20vw,8rem);line-height:.8;color:#f0b93c}
+.plaque p{margin-top:.9rem}
+.plaque .fine{margin-top:.5rem;color:var(--pale)}
+
+/* while you're away */
+.dark{position:relative;padding:clamp(3.2rem,7vw,6rem) var(--side);background:linear-gradient(#1c120dbf,#1c120d80),#432a1d url(img/wall.webp) 50% 0/426px auto;color:var(--cream)}
+.split{display:grid;gap:2.6rem;align-items:center;justify-items:center}
+.rate{display:grid;gap:1.1rem;margin-top:1.8rem}
+.rate dt{font-weight:700;color:var(--pale)}
+.rate dd{font-weight:700}
+.rate .num{display:block;font-size:clamp(3.4rem,12vw,5rem);line-height:.8;font-weight:400;color:#f0b93c;margin:.35rem 0 .3rem;white-space:nowrap}
+.dark .fine{margin-top:1.1rem;color:var(--pale)}
+.count{margin-top:1.6rem;padding:.35rem .7rem .45rem;border:12px solid transparent;border-image:url(img/card.webp) 34 fill/12px;color:var(--ink);line-height:1.45}
+.count b{font:400 1.9rem/1 "Jersey 15","Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
+
+.coats{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 10px;margin-top:2.4rem}
+.coats figcaption{margin-top:.5rem;text-align:center;font-size:.94rem;font-weight:700}
+.goal{display:grid;gap:2.2rem;align-items:center;justify-items:center;margin-top:clamp(3rem,6vw,5rem)}
+.goal p{margin-top:.9rem}
+.goal h3{font-size:clamp(2.2rem,6vw,3.2rem)}
+.goal h3+p{margin-top:.7rem}.goal p+h3{margin-top:2rem}
+
+.facts{display:grid;gap:1.4rem;margin-top:2rem}
+.facts h3{font-size:1.7rem;color:#f0b93c}
+.facts p{margin-top:.15rem}
+
+/* the cloth comes off the loom */
+.fringe{position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,var(--cream) 0 5px,transparent 0 10px)}
+.end{position:relative;padding:0 0 96px;background:url(img/floor.webp) 50% 100%/451px auto repeat-x,#432a1d url(img/wall.webp) 50% 0/426px auto;color:var(--cream);text-align:center}
+.end>div:last-child{padding:3.2rem var(--gut) 3.4rem;background:radial-gradient(ellipse 50% 90% at 50% 50%,#e8963a38,transparent)}
+.end h2{max-width:15em;margin:auto}
+.end h2 b{font-weight:400;color:#f0b93c;font-variant-numeric:tabular-nums}
+.end p{margin:1rem 0 1.4rem}
+footer{padding:2rem var(--side) 2.6rem;background:var(--night);color:var(--pale);font-size:.95rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.7rem}
+footer li a{display:inline-block;padding:.65rem 0}
+footer p{margin-top:.8rem;font-size:.84rem;line-height:1.55;max-width:54rem}
+.back{position:fixed;left:50%;bottom:18px;z-index:9;width:min(92vw,430px);transform:translateX(-50%);display:flex;align-items:center;gap:.7rem;padding:.3rem .3rem .4rem .6rem;border:14px solid transparent;border-image:url(img/card.webp) 34 fill/14px;color:var(--ink);line-height:1.4}
+.back[hidden]{display:none}
+.back p{flex:1}
+.back b{font:400 1.6rem/1 "Jersey 15","Noto Sans",sans-serif}
+.back button{flex:none;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1.5rem;line-height:1}
+
+@media(min-width:640px){
+:root{--c:8px}
+.opts{grid-template-columns:repeat(7,1fr)}
+.facts{grid-template-columns:1fr 1fr;gap:1.6rem 2.4rem}
+.rate{grid-template-columns:auto auto;justify-content:start;gap:3rem}
 }
+@media(min-width:820px){
+:root{--c:10px;--p:4px}
+.shelf{height:214px;background-size:996px auto;background-position:calc(50% + 109px) 0;-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px)),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent calc(50% - 390px),#000 calc(50% - 330px),#000 calc(50% + 530px),transparent calc(50% + 605px)),linear-gradient(#000 80%,transparent)}
+.name{margin-top:-24px;padding-bottom:1.9rem}
+.tag{font-size:1.5rem}
+.btn{padding:.55rem 1.5rem .6rem;font-size:1.7rem}
+.shed{height:calc(var(--c)*46)}
+.cloth{height:calc(var(--c)*36)}
+.beam{height:46px}.roller{height:40px}
+.panel{padding:.9rem 1.2rem 1.1rem;border-width:20px;border-image-width:20px}
+.cloth-page{background:url(img/edge-wide.png) 0 0/calc(var(--p)*8) auto repeat-y,url(img/edge-wide-r.png) 100% 0/calc(var(--p)*8) auto repeat-y,var(--cream)}
+.pieces{flex-wrap:nowrap;justify-content:space-between;gap:18px;margin-top:3.2rem}
+.pair{grid-template-columns:1fr 1fr}
+.pair li{grid-template-columns:auto 1fr;text-align:left;gap:1.8rem;align-items:center;justify-items:start}
+.phone{width:clamp(210px,24vw,270px)}
+.wall{--w:4px;min-height:680px}
+.split{grid-template-columns:1fr auto;gap:5rem;justify-items:stretch}
+.split .phone{width:300px}
+.split.flip{grid-template-columns:auto 1fr}
+.goal{grid-template-columns:auto 1fr;gap:4.5rem;justify-items:start}
+.coats{flex-wrap:nowrap;justify-content:space-between}
+.coats img{--p:2px}#master{--p:4px}
+}
+@media(min-width:820px) and (max-width:1180px){.pieces{gap:8px;--p:3px}#master{--p:3px}.pair li{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media(min-width:820px) and (max-width:1080px){.split{gap:3rem}.split .phone{width:270px}.rate{gap:2rem}.rate .num{font-size:3.7rem}.facts{grid-template-columns:1fr;gap:1.1rem}}
+@media(min-width:1000px){.coats img{--p:3px}}
+@media(min-width:1180px){.lantern{position:absolute;right:0;top:0;width:153px;height:226px;background:url(img/lantern.webp) 0 0/153px auto;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 44%,#000 55%,transparent);mask-image:radial-gradient(ellipse 72% 78% at 50% 44%,#000 55%,transparent)}}
 </style>
 </head>
 <body>
-<div class="beam" aria-hidden="true"></div>
 <main>
-<header class="hero">
+<header class="room">
+<div class="shelf"></div>
+<div class="name">
 <h1>Weavewhile</h1>
-<p class="sub">The loom keeps weaving while you're away.</p>
-<div class="get">
-<img class="icon" src="img/icon.jpg" width="256" height="256" alt="Weavewhile app icon">
-<div class="get-text"><strong>Weavewhile</strong><span>For iPhone</span></div>
+<p class="tag">An idle game with an ending</p>
 <a class="btn" href="https://apps.apple.com/app/id6846867746" rel="noopener">Weavewhile on the App Store</a>
+<p class="fine">For iPhone and iPad, iOS 16 or later</p>
 </div>
+<div class="loom">
+<div class="beam"></div>
+<div class="shed"><div class="cloth" id="bed" role="img" aria-label="A loom weaving patterned cloth row by row"></div><img id="shuttle" src="img/shuttle.webp" width="96" height="35" alt=""></div>
+<div class="roller"></div>
+</div>
+<div class="next"><section class="panel" aria-labelledby="next-h">
+<h2 id="next-h">Weave next</h2>
+<p>This loom works like the one in the game. Pick a motif, mix the dyes, and watch it go.</p>
+<div class="opts motif" id="motif" role="group" aria-label="Motif"></div>
+<div class="opts dye" id="dye" role="group" aria-label="Dyes and color"></div>
+</section></div>
 </header>
 
-<section class="shots" tabindex="0" aria-label="Weavewhile screenshots">
-<figure><img src="img/shot-loom.jpg" width="560" height="1213" alt="The loom weaves a bolt of cloth row by row" loading="lazy"></figure>
-<figure><img src="img/shot-next.jpg" width="560" height="1213" alt="Weave next: choose the width, motif and dyes of the next bolt" loading="lazy"></figure>
-<figure><img src="img/shot-workshop.jpg" width="560" height="1213" alt="The workshop: cut each bolt into cushions, tote bags and more" loading="lazy"></figure>
-<figure><img src="img/shot-masterpiece.jpg" width="560" height="1213" alt="Mill 1: masterpiece complete" loading="lazy"></figure>
-</section>
+<div class="woven"></div>
+<section class="cloth-page">
+<h2>Then decide what it becomes</h2>
+<p class="lead">These six pieces are cut from the cloth you just picked. Change the loom above and they change with it.</p>
+<ul class="pieces">
+<li><figure><img style="--w:28" id="i-banner" src="img/banner.png" width="28" height="85" alt=""><figcaption>Banner</figcaption></figure></li>
+<li><figure><img style="--w:40" id="i-coat" src="img/coat.png" width="40" height="76" alt=""><figcaption>Coat</figcaption></figure></li>
+<li><figure><img style="--w:22" id="i-scarf" src="img/scarf.png" width="22" height="112" alt=""><figcaption>Scarf</figcaption></figure></li>
+<li><figure><img style="--w:32" id="i-cushion" src="img/cushion.png" width="32" height="42" alt=""><figcaption>Cushion</figcaption></figure></li>
+<li><figure><img style="--w:30" id="i-tote" src="img/tote.png" width="30" height="48" alt=""><figcaption>Tote bag</figcaption></figure></li>
+<li><figure><img style="--w:72" id="i-rug" src="img/rug.png" width="72" height="66" alt=""><figcaption>Rug</figcaption></figure></li>
+</ul>
 
-<section class="about">
-<h2>A loom, a workshop and one large piece of work.</h2>
-<p>A wooden loom weaves bolt after bolt of cloth, row by row, and it keeps weaving while you're away. Come back, cut the cloth into banners, scarves and coats, fill the catalog, and work toward the masterpiece.</p>
-<ul>
-<li><strong>Weave.</strong> Choose what goes on the loom next: how wide, which motif (twill, diamond, key fret, rosette and more) and which dyes. Every bolt is drawn cell by cell from the pattern you choose.</li>
-<li><strong>Cut.</strong> In the workshop, cut finished cloth into banners, scarves, cushions, tote bags, coats and rugs. A cut can't be undone, so plan what each bolt is for.</li>
-<li><strong>Fill the catalog.</strong> Every item you cut takes its place in the catalog. Fill enough of every page and the masterpiece opens: a large tapestry made from bolts you choose.</li>
-<li><strong>Three mills, one wall.</strong> When a masterpiece is done, move to the next mill and start over, until three masterpieces hang side by side on the wall. It has an ending.</li>
-<li><strong>At your own pace.</strong> Check in for a minute or stay for an hour. A pixel-art loom, original music and sound effects, and eight languages.</li>
+<div class="plan">
+<h3>A cut can't be undone, so plan it</h3>
+<p class="lead">This bolt is 34 threads wide and 120 rows long. A cushion and a tote bag both fit, with 8 rows to spare.</p>
+<ul class="strip"><li><img src="img/bolt-1.png" width="40" height="34" alt=""><b>40 rows</b>Cushion</li><li><img src="img/bolt-2.png" width="72" height="34" alt=""><b>72 rows</b>Tote bag</li><li><img src="img/bolt-3.png" width="8" height="34" alt=""><b>8</b>left</li></ul>
+</div>
+
+<ul class="pair">
+<li><div class="phone"><div class="clip"><video src="video/bolt.mp4" poster="img/bolt.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Gameplay: a cushion and a tote bag are cut from one bolt, 14 seconds, no sound"></video></div></div><div><h3>One bolt, two pieces</h3><p>In the workshop, tap a piece to see which rows it would use before you cut.</p></div></li>
+<li><div class="phone"><div class="clip"><video src="video/coat.mp4" poster="img/coat.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Gameplay: a narrow strip is woven, cut into three and sewn into a coat, 13 seconds, no sound"></video></div></div><div><h3>Three strips, one coat</h3><p>Narrow cloth works too. The stripes you wove are the stripes you wear.</p></div></li>
 </ul>
 </section>
+<div class="woven t"></div>
 
-<nav class="links" aria-label="Links">
+<section class="wall"><div class="plaque">
+<h2><span class="big">2,016</span> different cloths</h2>
+<p>9 widths, 7 motifs, 8 dye mixes and 4 ways to color. The loom draws every one cell by cell from the pattern you pick.</p>
+<p class="fine">Once you own every tool.</p>
+</div></section>
+
+<section class="dark"><div class="lantern"></div><div class="split">
 <div>
-<h2>Weavewhile</h2>
+<h2>It keeps weaving while you're away</h2>
+<p class="lead">Close the game and the loom carries on, however long you're gone. Weaving earns spools. Spools buy a faster shuttle, better treadles and heddles, a fuller creel, and tools that change what the loom can weave.</p>
+<dl class="rate"><div><dt>Minute one</dt><dd><span class="num">6</span> spools a minute</dd></div><div><dt>Six days later</dt><dd><span class="num">251 billion</span> spools a minute</dd></div></dl>
+<p class="fine">Both numbers come from the real game, played by a test player who looked in once a day. Yours will be different.</p>
+<p class="count">This page's loom has woven <b id="n1">0</b> rows since you got here. Switch to another tab for a bit, then come back.</p>
+</div>
+<div class="phone"><div class="clip"><video src="video/speed.mp4" poster="img/speed.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Gameplay: the first upgrades on a slow loom, then the same loom six days later, 14 seconds, no sound"></video></div></div>
+</div></section>
+
+<div class="woven d"></div>
+<section class="cloth-page">
+<h2>Fill the catalog, piece by piece</h2>
+<p class="lead">Every piece you cut takes its place, by item and motif. This is one page of the catalog: the coat, in all seven motifs.</p>
+<ul class="coats" id="coats"></ul>
+<div class="goal">
+<img class="px" id="master" src="img/master.png" width="140" height="138" alt="A masterpiece: a tapestry of four bolts in rosette, diamond, key fret and twill">
+<div>
+<h3>Make the masterpiece</h3>
+<p>Fill enough of every page and the masterpiece opens: a large tapestry made from bolts you choose. It's what the whole mill works toward.</p>
+<h3>Then finish the game</h3>
+<p>Move to the next mill and start over. Three mills, three masterpieces, one wall. When the last one goes up, the weaving is done.</p>
+</div>
+</div>
+</section>
+<div class="woven r"></div>
+<section class="dark"><div class="fringe"></div><div class="split flip">
+<div class="phone"><div class="clip" data-sound><video src="video/sound.mp4" poster="img/sound.jpg" width="540" height="960" playsinline controls preload="none" aria-label="Gameplay with sound: three cloths on the loom at real speed, 13 seconds"></video></div></div>
+<div>
+<h2>Turn the sound on for this one</h2>
+<p class="lead">This is real speed, with nothing but the loom. The game has its own music too, and each has its own switch.</p>
+<ul class="facts">
+<li><h3>A minute or an hour</h3><p>The loom doesn't need you to watch it.</p></li>
+<li><h3>Reminders, if you say yes</h3><p>At most one a day, only in the daytime.</p></li>
+<li><h3>Eight languages</h3><p>English, French, German, Italian, Japanese, Brazilian Portuguese, and Simplified and Traditional Chinese.</p></li>
+<li><h3>iPhone and iPad</h3><p>iOS 16 or later.</p></li>
+</ul>
+</div>
+</div></section>
+
+<section class="end">
+<div class="beam"></div>
+<div>
+<h2>While you read this, the loom up top wove <b id="n2">a few more</b> rows</h2>
+<p>The next bolt is yours.</p>
+<a class="btn" href="https://apps.apple.com/app/id6846867746" rel="noopener">Weavewhile on the App Store</a>
+</div>
+</section>
+</main>
+
+<footer>
 <ul>
+<li><a href="../index.html">Support</a></li>
 <li><a href="../privacy-en.html">Privacy Policy</a></li>
 <li><a href="../terms-en.html">Terms of Use</a></li>
-<li><a href="../index.html">Support</a></li>
-</ul>
-</div>
-<div>
-<h2>Contact</h2>
-<ul>
 <li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
 </ul>
-</div>
-</nav>
-</main>
-<footer>
-<p>Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+<p>© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
 </footer>
+<div class="back" id="back" role="status" hidden><p></p><button type="button" aria-label="Close">✕</button></div>
+
+<script>
+{
+// The game's own weaving rules, one cell at a time. Cell values: 0 cream, 1 brown, 2 indigo, 3 madder red, 4 gold.
+const half=a=>a.map(s=>s+[...s].reverse().join(''));
+const MOTIF={
+plain:'1 1 1 1 1 1 0 0 0 0 0 0'.split(' '),
+twill:'111000 110001 100011 000111 001110 011100'.split(' '),
+offset:'1100 1100 0011 0011'.split(' '),
+diamond:half('220001 200011 000110 001100 011002 110022 110022 011002 001100 000110 200011 220001'.split(' ')),
+key:'00000000 00000000 11111110 10000010 10111010 10101010 10100010 10111110 10000000 11111111 00000000 00000000'.split(' '),
+rosette:half('0000000000000000 1000100000000000 0000011000000000 1000000000000000 1100000001000000 1100000000100000 2100000110000000 1100011110000000 1100112110000000 1101111100000100 0001111100000100 1110111000000000 0001010000000000 2201101100000000 2200101111110010 2220101112111010'.split(' '))
+};
+MOTIF.rosette.push(...MOTIF.rosette.slice(0,15).reverse());
+const BODY={plain:12,twill:18,offset:12,diamond:24,key:12,mirror:13,rosette:31};
+const GLYPH=['000101201110011110201011212011201010001002000','002101000020101201011020110101210210200111000','002022200001100021210110100011000000000000110','211011101102001020101101010011022010200000001'];
+const mod=(a,n)=>(a%n+n)%n;
+const bandRows=fam=>BODY[fam]+(fam=='plain'?0:3);
+// Fills one row. p: {fam,dyes:[2,3,4],mirror,stripe,two,off}; g: row number, rb: row inside the band, no: band number.
+function weaveRow(w,p,g,rb,no,out=new Uint8Array(w)){
+  const th=[1,...p.dyes],n=th.length,cyc=n>1?th:[1,0],cn=cyc.length;
+  const bw=w>=64?8:w>=34?4:0,f=w-2*bw,sep=p.fam=='plain'?0:3;
+  let i,fig,acc;
+  if(p.stripe){i=(no+p.off+(g/3|0))%cn;fig=cyc[i];acc=cyc[(i+1)%cn]}
+  else{i=(no+p.off)%n;fig=th[i];acc=th[(i+1)%n]}
+  const second=cyc[(i+1)%cn],mir=p.fam=='mirror',rows=MOTIF[p.fam],y=rb-sep;
+  for(let j=0;j<f;j++){
+    let u=j-(f>>1),k=0,c=0;
+    if(mir&&u<0)u=-1-u;
+    if(y>=0){
+      if(mir){let x=mod(u+6,12);const q=y-2;if(q>=0&&q<9&&x>0&&x<11){x--;if(x>4)x=9-x;k=+(p.glyph||GLYPH)[no%(p.glyph||GLYPH).length][q*5+x]}}
+      else{const s=rows[y%rows.length];k=+s[mod(u,s.length)]}
+    }else if(rb==1)k=1;
+    if(k==1)c=p.two&&mod(u+g,2)?second:fig;else if(k==2)c=acc;
+    out[bw+j]=c;
+  }
+  if(bw){
+    const z=Math.abs(g%6-3),side=[1,0,g%4<2?th[n>1?1:0]:0,0,z==0?th[n-1]:0,z==1?th[n-1]:0,z==2?th[n-1]:0,z==3?th[n-1]:0];
+    for(let q=0;q<bw;q++){out[q]=side[q];out[w-1-q]=side[q]}
+  }
+  return out;
+}
+// A whole bolt: rows from the first woven one.
+function bolt(w,p,rows=4096/w|0){const b=bandRows(p.fam),o=[];for(let g=0;g<rows;g++)o.push(weaveRow(w,p,g,g%b,g/b|0));return o}
+// The six things you can cut, drawn from the cloth itself: one cloth cell is one pixel. Same outlines as in the game.
+const PAL=['#efe6d2','#563828','#2a3e78','#b0322c','#d49e2a','#cdc2ac','#202f5c','#862823','#a47a22','#1e1713','#2d241e','#3e2e24','#6e4a30','#8a623e','#c49664','#e3cbad'];
+const CUT={banner:22,scarf:16,cushion:34,tote:28,coat:16,rug:64};
+function sheet(w,h){const a=new Int8Array(w*h).fill(-1);return{w,h,a,set(x,y,v){if(x>=0&&y>=0&&x<w&&y<h)a[y*w+x]=v},get:(x,y)=>x<0||y<0||x>=w||y>=h?-1:a[y*w+x]}}
+function edged(s){
+  const o=sheet(s.w+2,s.h+2);
+  for(let y=-1;y<=s.h;y++)for(let x=-1;x<=s.w;x++){
+    const v=s.get(x,y);
+    if(v>=0)o.set(x+1,y+1,v);
+    else if(s.get(x+1,y)>=0||s.get(x-1,y)>=0||s.get(x,y+1)>=0||s.get(x,y-1)>=0)o.set(x+1,y+1,9);
+  }
+  return o;
+}
+function pole(s,x1){for(let x=0;x<x1;x++){const e=x==0||x==x1-1;s.set(x,0,e?12:14);s.set(x,1,e?12:13)}}
+function item(kind,p){
+  const cw=CUT[kind],b=bolt(cw,p,kind=='coat'?222:undefined),mid=(pw,x)=>((cw-pw)>>1)+x;let s;
+  if(kind=='banner'){
+    s=sheet(26,83);pole(s,26);
+    for(const l of[3,8,13,18])for(const y of[2,3]){s.set(2+l,y,12);s.set(3+l,y,12)}
+    for(let r=0;r<75;r++)for(let x=0;x<22;x++)if(r<=60+Math.min(14,Math.floor(15*(1-Math.abs(x-10.5)/10.5))))s.set(2+x,4+r,b[r][mid(22,x)]);
+    for(let y=79;y<83;y++){s.set(12,y,y==79?8:4);s.set(13,y,y==79?8:4)}
+  }else if(kind=='scarf'){
+    s=sheet(20,110);pole(s,20);
+    for(let r=0;r<104;r++)for(let x=0;x<16;x++)s.set(2+x,2+r,b[r][mid(16,x)]);
+    for(let y=106;y<109;y++)for(let x=0;x<16;x+=2)s.set(2+x,y,5);
+  }else if(kind=='cushion'){
+    s=sheet(30,40);
+    for(let r=0;r<40;r++)for(let x=0;x<30;x++)if(Math.min(x,29-x)+Math.min(r,39-r)>1)s.set(x,r,b[r][mid(30,x)]);
+    for(const[x,y]of[[14,19],[15,19],[14,20],[15,20]])s.set(x,y,13);
+  }else if(kind=='tote'){
+    s=sheet(28,46);
+    for(const h of[6,19]){for(let x=h-2;x<h+3;x++)s.set(x,0,12);for(let y=1;y<10;y++){s.set(h-3,y,12);s.set(h+3,y,12)}}
+    for(let r=0;r<36;r++)for(let x=0;x<26;x++)s.set(x+2,10+r,b[36+r][mid(26,x)]);
+    for(let r=0;r<36;r++)for(let x=0;x<26;x++)s.set(x,10+r,b[r][mid(26,x)]);
+  }else if(kind=='coat'){
+    const on=(x,y)=>{const m=Math.min(x,37-x);return y<7?m>=13-Math.floor(13*y/7):m<=6?y<=56:m==7?y<14||y>=57:true};
+    s=sheet(38,74);
+    for(let y=0;y<74;y++)for(let x=0;x<38;x++)if(on(x,y)){const v=x+5,n=v/16|0;s.set(x,y,x>0&&v%16==0?(y%2?5:9):b[n*74+y][v%16])}
+    for(let y=1;y<10;y++)for(let x=0;x<38;x++)if(Math.abs(x-18.5)<(9-y)*.55+.5&&on(x,y))s.set(x,y,7);
+    for(const y of[24,34,44,54])s.set(20,y,13);
+  }else{
+    s=sheet(70,64);
+    for(let c=0;c<64;c++){for(let i=0;i<3;i++){s.set(i,c,c%2?15:5);s.set(67+i,c,c%2?15:5)}for(let r=0;r<64;r++)s.set(3+r,c,b[r][c])}
+  }
+  return edged(s);
+}
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RGB=PAL.map(c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)));
+function paint(w,h,at){ // cells to a PNG data address
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d'),d=x.createImageData(w,h);
+  for(let i=0;i<w*h;i++){const v=at(i%w,i/w|0);if(v>=0)d.data.set([...RGB[v],255],i*4)}
+  x.putImageData(d,0,0);return c.toDataURL();
+}
+
+// what goes on the loom next
+const MOTIFS=[['plain','Plain'],['twill','Twill'],['offset','Offset rows'],['diamond','Diamond'],['key','Key fret'],['mirror','Mirror'],['rosette','Rosette']];
+const EXTRAS=[[2,'Indigo'],[3,'Madder red'],[4,'Gold'],['stripe','3-row color'],['two','Two-tone']];
+const pick={fam:'rosette',dyes:[2,3,4],stripe:false,two:false,off:1};
+const mBox=$('#motif'),dBox=$('#dye');
+mBox.innerHTML=MOTIFS.map(([k,n])=>`<button type="button" data-k="${k}"><i></i><span>${n}</span></button>`).join('');
+dBox.innerHTML=EXTRAS.map(([k,n])=>`<button type="button" data-k="${k}">${k>1?`<i style="background:${PAL[k]}"></i>`:''}${n}</button>`).join('');
+function show(){
+  for(const b of mBox.children){
+    const k=b.dataset.k,w=k=='rosette'?32:k=='mirror'?24:k=='key'?32:24,o=bolt(w+32,{...pick,fam:k},60),y0=k=='rosette'?3:k=='plain'?0:3;
+    b.setAttribute('aria-pressed',k==pick.fam);
+    b.firstChild.style.backgroundSize=w*(k=='rosette'?2:3)+'px auto';
+    b.firstChild.style.backgroundImage=`url(${paint(w,k=='rosette'?31:20,(x,y)=>o[y+y0][(w+32-w>>1)+x])})`;
+  }
+  for(const b of dBox.children){const k=b.dataset.k;b.setAttribute('aria-pressed',k>1?pick.dyes.includes(+k):pick[k])}
+}
+function cutAll(){for(const k in CUT){const s=item(k,pick);$('#i-'+k).src=paint(s.w,s.h,s.get)}}
+function change(){show();cutAll();loom.next()}
+mBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k!=pick.fam){pick.fam=b.dataset.k;change()}});
+dBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k>1)pick.dyes=[2,3,4].filter(d=>pick.dyes.includes(d)!=(d==k));else pick[k]=!pick[k];change()});
+$('#coats').innerHTML=MOTIFS.map(([k,n])=>`<li><figure><img src="img/coat-${k}.png" width="40" height="76" alt=""><figcaption>${n}</figcaption></figure></li>`).join('');
+
+// the loom: 56 rows a minute, the top speed in the game's first mill
+const loom=(()=>{
+  const PACE=60000/56,FAST=30,bed=$('#bed'),shut=$('#shuttle'),cv=document.createElement('canvas'),x=cv.getContext('2d');
+  cv.id='cloth';cv.className='px';bed.append(cv);
+  let cols=0,rows=0,c=0,wide=0,img,cloth=[],p={...pick},g=0,no=0,rb=0,made=0,fast=0,part=0,dir=1,held=calm,last=performance.now(),seen=true;
+  const row=()=>{const r=weaveRow(cols,p,g++,rb++,no);if(rb>=bandRows(p.fam)){rb=0;no++}return r};
+  let live;
+  function add(n){for(let k=Math.min(n,rows+40);k--;){cloth.unshift(live);live=row();dir=-dir}cloth.length=Math.min(cloth.length,rows);made+=n}
+  function size(){
+    c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--c'));wide=bed.clientWidth;const n=Math.ceil(wide/c/2)*2,h=Math.round(bed.clientHeight/c);
+    if(n==cols&&h==rows)return;
+    cols=n;rows=h;cv.width=cols;cv.height=rows;img=x.createImageData(cols,rows);
+    cv.style.cssText=`width:${cols*c}px;height:${rows*c}px;left:${(wide-cols*c)/2}px`;
+    p={...pick};g=0;no=0;rb=0;cloth=[];const made0=made;live=row();add(rows+30);made=made0;draw();bed.classList.add('on');
+  }
+  function draw(){
+    const d=img.data;d.fill(0);
+    const at=part*(cols+14)-7,lo=dir>0?0:cols-at,hi=dir>0?at:cols;
+    for(let y=0;y<rows;y++){const r=y?cloth[y-1]:live;for(let i=0;i<cols;i++){if(!y&&(i<lo||i>=hi))continue;const q=(y*cols+i)*4,v=RGB[r[i]];d[q]=v[0];d[q+1]=v[1];d[q+2]=v[2];d[q+3]=255}}
+    x.putImageData(img,0,0);
+    const sw=c*13,sx=(dir>0?at:cols-at)*c-sw/2-(cols*c-wide)/2;
+    shut.style.transform=`translate3d(${sx}px,0,0)`;
+  }
+  function tick(now){
+    const dt=now-last;last=now;
+    if(!held){
+      let step=dt/PACE;
+      if(fast>0){const k=Math.min(fast,dt*FAST/1000);fast-=k;step+=k}
+      part+=step;if(part>=1){const n=Math.floor(part);part-=n;add(n)}
+      if(seen)draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  new ResizeObserver(size).observe(bed);size();
+  new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(bed);
+  if(calm){part=.999;draw();setInterval(()=>{const now=performance.now();made+=(now-last)/PACE;last=now},1000)}else requestAnimationFrame(tick);
+  if(!calm){
+    const b=document.createElement('button'),set=()=>{b.setAttribute('aria-label',held?'Start the loom':'Pause the loom');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${held?'M7 4l14 8-14 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`};
+    b.type='button';b.className='hold';set();b.onclick=()=>{held=!held;last=performance.now();set()};bed.parentNode.append(b);
+  }
+  return{next(){p={...pick};rb=0;no++;live=row();part=0;if(calm){add(rows);made-=rows;draw()}else{fast=Math.max(30,rows-4);if(held){add(rows);made-=rows;draw()}}},get made(){return Math.floor(made)},get held(){return held}};
+})();
+show();
+
+// it keeps weaving while you're away
+{
+  const fmt=n=>n.toLocaleString('en-US'),n1=$('#n1'),n2=$('#n2'),card=$('#back');let left=0,had=0,t;
+  setInterval(()=>{const n=fmt(loom.made);n1.textContent=n;n2.textContent=n},500);
+  const span=s=>{const m=s/60|0,h=m/60|0,j=(n,w)=>`${n} ${w}${n==1?'':'s'}`;return h?j(h,'hour')+(m%60?' '+j(m%60,'minute'):''):m?j(m,'minute'):j(s,'second')};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){left=Date.now();had=loom.made;return}
+    const s=Math.round((Date.now()-left)/1000);if(!left||s<5||loom.held&&!calm)return;
+    setTimeout(()=>{const n=Math.max(loom.made-had,Math.round(s*56/60));card.firstChild.innerHTML=`<b>Away ${span(s)}</b><br>The loom wove ${fmt(n)} ${n==1?'row':'rows'} without you.`;card.hidden=false;clearTimeout(t);t=setTimeout(()=>card.hidden=true,9000)},300);
+  });
+  card.lastChild.onclick=()=>card.hidden=true;
+}
+
+// clips play when they're on screen; the one with sound waits for a tap
+{
+  const icon={Play:'M7 4l14 8-14 8z',Pause:'M6 4h4v16H6zM14 4h4v16h-4z',Replay:'M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z'};
+  for(const box of document.querySelectorAll('.clip')){
+    const v=box.querySelector('video'),b=document.createElement('button'),loud='sound'in box.dataset;
+    let held=calm||loud||navigator.connection?.saveData;
+    const show=()=>{const s=v.ended?'Replay':v.paused?'Play':'Pause';b.setAttribute('aria-label',s+(loud?' with sound':' clip'));b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon[s]}"/></svg>${loud&&v.paused?'<span>'+s+' with sound</span>':''}`};
+    const play=()=>v.play().catch(show);
+    v.muted=!loud;v.controls=false;b.type='button';show();box.append(b);
+    for(const e of['play','pause','ended'])v.addEventListener(e,show);
+    b.addEventListener('click',()=>{if(v.paused){held=false;play()}else{held=true;v.pause()}});
+    new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!held&&!loud&&!v.ended)play()},{threshold:.4}).observe(v);
+  }
+}
+}
+</script>
 </body>
 </html>
