@@ -136,7 +136,7 @@ class First extends Scene{
   else if(m.st==='flee'&&m.x<-150){m.go('gone')}}
  hit(){const m=this.man;this.lamp('broken');this.won=true;this.vase=true;m.x=lerp(m.x,this.lx,.25);m.burnt=true;m.dir=1;m.go('squash');this.bang(m.x,FLOOR-170,'zap',1.1);this.chips(['d_crystal','d_brass','d_crystal','d_glass'],14,this.lx,FLOOR-200,430);this.bolts=this.clock+.45;this.boltX=m.x;this.noise('zap');this.tell(this.missed?'hit2':'hit')}
  miss(){const m=this.man;this.missed++;this.lamp('broken');this.puff(this.lx,FLOOR,6);this.chips(['d_crystal','d_brass','d_crystal','d_glass'],14,this.lx,FLOOR-60,430);if(!this.calm)this.shake=9;this.noise('glass');
-  if(m.st==='gone')return;const early=(m.x-this.lx)*m.dir<=0;this.word(early?'early':'late',this.lx,FLOOR-230,1.2);if(early&&Math.abs(m.x-this.lx)<290&&(m.st==='walk'||m.st==='look'||m.st==='carry'))m.go('jump');this.tell(early?'early':'late')}
+  if(m.st==='gone')return;const early=(m.x-this.lx)*m.dir<=0;this.word(early?'early':'late',this.lx,FLOOR-230,1.2);if(early&&Math.abs(m.x-this.lx)<290&&(m.st==='walk'||m.st==='look'||m.st==='carry'))m.go('jump');this.tell(early?'early':m.dir>0?'late':'lost')}
  body(o){if(this.vase)o.push(['s','loot_vase',900,FLOOR-88,0,1,1,1]);
   this.man.draw(o,this.clock);if(this.man.st==='jump'&&this.man.dir<0)o.push(['s','loot_vase',this.man.x-62,FLOOR-52,0,1,1,1]);
   if(this.ls==='hung'||this.ls==='fall'||this.ls==='lower'){const y=this.top+this.len+this.lampY,hot=this.ls==='hung'&&this.inWay(.29)?1:0;if(this.ls!=='fall')this.rope(o,this.lx,this.top-10,this.lx,y+4,hot);o.push(['s','chandelier',this.lx,y,this.ls==='hung'?Math.sin(this.clock*1.6)*.012:0,1,1,1])}
