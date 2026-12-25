@@ -32,6 +32,7 @@ class Man{
 }
 
 // ---------- what every scene shares ----------
+const HALF={bong:406,crash:257,zap:250,done:377,late:162,early:188}; // half of each big word, so none runs off the picture
 class Scene{
  constructor(view,o={}){this.view=view;this.calm=!!o.calm;this.tell=o.tell||(()=>{});this.noise=o.noise||(()=>{});this.clock=0;this.acc=0;this.slow=0;this.shake=0;this.bits=[];this.words=[];this.stubs=[];this.trail=[];this.idle=0;this.cuts=0}
  advance(d){d=Math.min(d,.05);this.clock+=d;this.shake=Math.max(0,this.shake-d*70);this.trail=this.trail.filter(p=>this.clock-p[2]<.2);
@@ -44,7 +45,7 @@ class Scene{
  bit(k,x,y,o){this.bits.push({k,x,y,t:0,life:.5,s:1,a:0,...o})}
  puff(x,y,n,s=1){for(let i=0;i<n;i++)this.bit('fx_puff',x+rnd(-26,26)*s,y+rnd(-12,8)*s,{vx:rnd(-120,120)*s,vy:rnd(-70,-8)*s,life:rnd(.4,.75),s:rnd(.35,.8)*s,kind:'puff'})}
  chips(names,n,x,y,sp){for(let i=0;i<n;i++){const a=rnd(0,TAU);this.bit(names[i%names.length],x+rnd(-30,30),y+rnd(-20,20),{vx:Math.cos(a)*sp*rnd(.35,1.1),vy:Math.sin(a)*sp*rnd(.3,.9)-sp*.6*rnd(.5,1.2),g:1900,va:rnd(-9,9),a:rnd(0,TAU),s:rnd(.8,1.2),chip:true,fy:FLOOR-6+rnd(-10,18),life:5})}}
- word(k,x,y,life=.95){this.words.push({k,x,y,t:0,life,rot:rnd(-.1,.1)})}
+ word(k,x,y,life=.95){const h=(HALF[k]||260)+20,v=this.view;x=clamp(x,v.x+h,v.x+v.w-h);this.words.push({k,x,y,t:0,life,rot:rnd(-.1,.1)})}
  snip(x,y,dir){this.noise('snip');for(let i=0;i<7;i++){const a=dir+rnd(-.9,.9);this.bit('fx_star',x,y,{vx:Math.cos(a)*rnd(120,420),vy:Math.sin(a)*rnd(120,420)-60,g:900,va:9,s:rnd(.2,.42),life:rnd(.25,.5)})}this.bit('fx_ring',x,y,{life:.22,s:.5,kind:'ring'})}
  bang(x,y,word,s=1,wy=y-150*s){this.bit('fx_burst',x,y,{life:.5,s:1.35*s,a:rnd(0,1),kind:'burst'});this.word(word,x,wy);if(!this.calm)this.shake=26*s;this.puff(x,FLOOR,7,1.1);for(let i=0;i<6;i++){const a=rnd(-2.8,-.3);this.bit('fx_star',x,y,{vx:Math.cos(a)*rnd(200,520),vy:Math.sin(a)*rnd(200,520),g:1100,va:8,s:rnd(.4,.8),life:rnd(.5,.9)})}}
  // A finger or a mouse going from one point to the next.
