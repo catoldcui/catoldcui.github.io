@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burglar Drop</title>
+<meta name="description" content="A burglar is tiptoeing through the house and something heavy is hanging over his head. Cut the rope. A slapstick game for iPhone. Try three cuts right here.">
+<link rel="canonical" href="https://catoldcui.github.io/burglar-drop/game/">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0f1a40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burglar Drop">
+<meta property="og:title" content="Burglar Drop">
+<meta property="og:description" content="He’s tiptoeing in. Something heavy is hanging over his head. Cut the rope.">
+<meta property="og:url" content="https://catoldcui.github.io/burglar-drop/game/">
+<meta property="og:image" content="https://catoldcui.github.io/burglar-drop/game/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wooden sign reading Burglar Drop falls toward a burglar in a striped shirt who throws up his hands">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilita-one.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+:root{color-scheme:only light;--ink:#25112b;--sky:#0f1a40;--sky2:#2c4a86;--lawn:#17304a;--cream:#fff1d6;--gold:#ffe25a;--coral:#ff7a5c;--plum:#42245a;--gut:max(5vw,18px);--side:max(var(--gut),(100vw - 1120px)/2);--big:"Lilita One",Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--lawn);color:var(--cream);font:650 17px/1.5 Nunito,ui-rounded,system-ui,-apple-system,sans-serif}
+img,canvas{display:block}
+h1,h2,p,ul,dl,dt,dd{margin:0;padding:0}
+ul{list-style:none}
+h2{font:400 clamp(2.5rem,8.4vw,4.6rem)/1 var(--big);text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pill,.again{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.45em 1.05em .5em;border:3px solid var(--ink);border-radius:16px;font:400 1.15rem/1.1 var(--big);color:var(--ink);text-decoration:none}
+.pill{background:var(--gold);box-shadow:0 4px 0 var(--ink)}
+.again{background:#cdb7e6;box-shadow:0 4px 0 var(--ink)}
+.again:hover{background:#dccbf0}
+.again:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.again[hidden]{display:none}
+
+/* a scene: the picture of the room, and over it the canvas where things fall */
+.stage{position:absolute;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{touch-action:pan-y;cursor:crosshair}
+.stage img{pointer-events:none}
+.cut{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);padding:.5em 1em;border-radius:14px;background:var(--gold);color:var(--ink);font:400 1.2rem var(--big);opacity:0;pointer-events:none}
+.cut:focus-visible{opacity:1}
+.say{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:52px}
+.say p{font:400 1.32rem/1.2 var(--big);text-wrap:balance}
+.knives{display:flex;gap:8px}
+.knives img{width:62px;height:20px;transition:opacity .3s,transform .3s}
+.knives img.used{opacity:.24;transform:rotate(-14deg)}
+
+/* outside, at night: 1212 units wide, like the game on a phone */
+.house{--u:calc(min(100vw/1212,(100svh - 66px)/2016));--tall:2016;position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 900px)}
+.box{position:relative;width:calc(1212*var(--u));height:calc(var(--tall)*var(--u));margin:0 auto}
+.box::before{content:"";position:absolute;z-index:0;left:calc(50% - 100vw);width:200vw;top:calc((var(--tall) - 30)*var(--u));height:200vh;background:var(--lawn);border-top:calc(16*var(--u)) solid #25535a}
+.box::after{content:"";position:absolute;z-index:0;left:calc(50% - 100vw);width:200vw;top:0;height:60%;background:radial-gradient(circle,#fffb 0 1.4px,#0000 2px) 20px 34px/190px 210px,radial-gradient(circle,#fff9 0 1.8px,#0000 2.4px) 110px 120px/260px 170px,radial-gradient(circle,#fff7 0 1.1px,#0000 1.7px) 70px 10px/130px 150px}
+.box .stage{z-index:1;left:calc(-114*var(--u));top:calc(-288*var(--u));width:calc(1440*var(--u));height:calc((var(--tall) + 290)*var(--u))}
+.sound{position:absolute;z-index:4;right:10px;top:10px;width:46px;height:46px;border:3px solid var(--ink);border-radius:14px;background:var(--cream);color:var(--ink);display:grid;place-items:center}
+.sound svg{width:26px;height:26px;fill:currentColor}
+.house .say{position:relative;z-index:2;justify-content:center;padding:6px var(--gut);text-align:center;min-height:66px}
+.tag{position:relative;z-index:2;padding:1.2rem var(--gut) .3rem;text-align:center}
+.tag b{display:block;font:400 clamp(2rem,8.6vw,3rem)/1.04 var(--big);text-wrap:balance}
+.tag span{display:block;max-width:25rem;margin:.7rem auto 0;text-wrap:pretty}
+.start{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:1.1rem var(--gut) 2.8rem}
+
+/* inside */
+.wait{position:relative;padding:clamp(3rem,7vw,5.2rem) var(--side) clamp(3rem,7vw,5rem);border-top:5px solid var(--ink);background:var(--cream);color:var(--ink)}
+.wait .lead{max-width:33rem;margin-top:.9rem;font-size:1.08rem;text-wrap:pretty}
+.photo{position:relative;margin:1.7rem calc(var(--side)*-1) 0;border-block:5px solid var(--ink)}
+.frame{position:relative;overflow:hidden;aspect-ratio:1172/618;background:#5e363c}
+.frame .stage{left:-4.608%;top:-2.265%;width:109.215%;height:103.56%}
+.wait .say{margin-top:1.1rem;min-height:60px}
+.wait .rule{margin-top:1.8rem;padding-top:1.3rem;border-top:3px solid var(--ink);display:grid;gap:1.3rem 2.4rem}
+.rule b{display:block;font:400 1.4rem/1.15 var(--big)}
+
+/* the last rope */
+.last{--p:100vw;position:relative;overflow:hidden;border-top:5px solid var(--ink);background:radial-gradient(ellipse 60% 80% at 50% 78%,#7a4a96,#0000 72%),var(--plum)}
+.last .text{position:relative;z-index:2;padding:clamp(3rem,7vw,5rem) var(--side) 0}
+.last .lead{max-width:28rem;margin-top:.9rem;font-size:1.08rem;text-wrap:pretty}
+.last .say{margin-top:1rem;min-height:116px;align-content:start}
+.last .well{position:relative;width:var(--p);height:calc(var(--p)*1.1111);margin:.6rem auto 0}
+.last .well .stage{inset:0;z-index:1}
+.last .well::before{content:"";position:absolute;z-index:2;left:27%;width:46%;top:-9px;height:18px;border:4px solid var(--ink);border-radius:7px;background:linear-gradient(#c67c4c 45%,#a9643c 45%);pointer-events:none}
+.last::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p)*.0667);border-top:5px solid var(--ink);background:linear-gradient(#a9643c 34%,#0000 34%),repeating-linear-gradient(90deg,#6a3a2c 0 118px,var(--ink) 118px 121px)}
+
+/* and out again */
+.end{padding:clamp(3rem,7vw,5rem) var(--side) 2.6rem;border-top:5px solid var(--ink);background:linear-gradient(#0f1a40,#1d2f63)}
+.sign-off{display:grid;grid-template-columns:auto 1fr;gap:1.2rem 1.4rem;align-items:center}
+.sign-off img{width:clamp(104px,28vw,190px);height:auto;border:4px solid var(--ink);border-radius:23%}
+.sign-off h2{font-size:clamp(2rem,7.4vw,4rem)}
+.sign-off p{margin-top:.6rem;font-size:1.08rem}
+.sign-off .go{grid-column:1/-1;margin:0}
+.facts{display:grid;gap:1.2rem 2rem;margin-top:2.6rem}
+.facts dt{font:400 1.25rem/1.15 var(--big);color:var(--gold)}
+.facts dd{line-height:1.42}
+footer{padding:1.8rem var(--side) 2.6rem;border-top:5px solid var(--ink);background:#1b1024;color:#d3c6dc;font-size:.95rem}
+footer ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+footer li a{display:inline-block;padding:.6rem 0}
+footer p{margin-top:.8rem;font-size:.84rem;max-width:52rem}
+
+@media(min-width:560px){.facts{grid-template-columns:1fr 1fr}.wait .rule{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+.photo{margin-inline:0;border:5px solid var(--ink);border-radius:12px;padding:14px;background:#fffaf0;box-shadow:0 8px 0 var(--ink)}
+.frame{border:4px solid var(--ink);border-radius:6px}
+.wait .top{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:end}
+.wait .top .lead{margin:0 0 .3rem}
+.wait .say{margin-top:1.9rem}
+.last{--p:min(600px,50vw);display:grid;grid-template-columns:minmax(0,1fr) auto;padding-right:var(--side);background:radial-gradient(ellipse 34% 80% at calc(100% - var(--side) - var(--p)/2) 78%,#7a4a96,#0000 72%),var(--plum)}
+.last .text{padding-right:2rem;align-self:center;padding-block:4rem}
+.last .well{margin-top:0}
+.last .well::before{display:none}
+.sign-off{grid-template-columns:auto 1fr auto}
+.sign-off .go{grid-column:auto}
+.facts{grid-template-columns:.8fr 1.2fr 1.1fr 1.3fr}
+}
+/* a wide screen gets a house of two floors, with the words on either side */
+@media(min-width:640px) and (min-aspect-ratio:11/10){
+.house{--tall:1416;--u:max(.26px,min((100svh - 40px)/1416,(100vw - 620px)/1212));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;padding-bottom:40px}
+.box{grid-column:2;grid-row:1/5}
+.tag{grid-column:1;grid-row:2/4;align-self:center;padding:0 clamp(16px,2.4vw,40px) 0 max(16px,(100vw - 1500px)/2 + 2vw);text-align:left}
+.tag b{font-size:clamp(1.7rem,3.7vw,3.7rem)}
+.tag span{margin-inline:0}
+.house .say{grid-column:3;grid-row:2;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:128px;padding:0 16px 1.2rem clamp(18px,2.4vw,40px);text-align:left}
+.house .say p{font-size:clamp(1.3rem,2.2vw,2rem)}
+.start{grid-column:3;grid-row:3;align-items:flex-start;padding:0 0 0 clamp(18px,2.4vw,40px)}
+}
+@supports not (height:1svh){.house{--u:calc(min(100vw/1212,(100vh - 140px)/2016))}@media(min-width:640px) and (min-aspect-ratio:11/10){.house{--u:max(.26px,min((100vh - 40px)/1416,(100vw - 620px)/1212))}}}
+@media(prefers-reduced-motion:reduce){.knives img{transition:none}}
+</style>
+<noscript><style>.sr.name{position:relative;z-index:3;width:auto;height:auto;margin:0;padding:1rem;clip-path:none;font:400 3rem/1 "Lilita One",sans-serif;text-align:center}.say,.sound,.knives{display:none!important}</style></noscript>
+</head>
+<body>
+<main>
+<header class="house">
+<div class="box">
+<h1 class="sr name">Burglar Drop</h1>
+<div class="stage" id="s-sign">
+<picture><source media="(min-width:640px) and (min-aspect-ratio:11/10)" srcset="img/house2.webp"><img src="img/house3.webp" alt="A house at night, cut open so you can see every room. A wooden sign that says Burglar Drop hangs inside on two ropes. A burglar in a striped shirt tiptoes across the ground floor."></picture>
+<canvas aria-hidden="true"></canvas><button class="cut" type="button">Cut both ropes</button>
+</div>
+</div>
+<button class="sound" type="button" aria-pressed="false" aria-label="Sound"></button>
+<div class="say" id="t-sign"><p aria-live="polite">Swipe across both ropes</p><button class="again" type="button" hidden>Hang it back up</button></div>
+<div class="tag"><b>He’s after your vase. Cut the rope.</b><span>Something heavy is always hanging over a burglar’s head. All it needs is one swipe.</span></div>
+<div class="start">
+<div class="knives" role="img" aria-label="Three knives, one for each rope on this page"><img src="img/knife.webp" width="118" height="38" alt=""><img src="img/knife.webp" width="118" height="38" alt=""><img src="img/knife.webp" width="118" height="38" alt=""></div>
+<p class="pill" data-store>Coming soon for iPhone</p>
+</div>
+</header>
+
+<section class="wait">
+<div class="top"><h2>Wait for it</h2>
+<p class="lead">Cut too early and he jumps back. Too late and he’s gone past. The rope glows when he’s right where you want him.</p></div>
+<div class="photo"><div class="frame"><div class="stage" id="s-first">
+<img src="img/room.webp" loading="lazy" alt="A living room at night with a fireplace. A chandelier hangs from the ceiling, a blue vase stands on the right, and the burglar comes in through the red door on the left.">
+<canvas aria-hidden="true"></canvas><button class="cut" type="button">Cut the rope now</button>
+</div></div></div>
+<div class="say" id="t-first"><p aria-live="polite">Swipe across the rope when he’s under the chandelier.</p><button class="again" type="button" hidden>Again</button></div>
+<div class="rule"><p><b>Three knives a level</b>You’ll want to finish with two left.</p><p><b>Every level can be done in one cut</b>Which rope, and when, is up to you.</p></div>
+</section>
+
+<section class="last">
+<div class="text">
+<h2>Not the piano!</h2>
+<p class="lead">One knife left, and one very large piano.</p>
+<div class="say" id="t-piano"><p aria-live="polite">You know what to do.</p><button class="again" type="button" hidden>Another piano</button></div>
+</div>
+<div class="well"><div class="stage" id="s-piano"><canvas aria-hidden="true"></canvas><button class="cut" type="button">Cut both ropes</button></div></div>
+</section>
+
+<section class="end">
+<div class="sign-off">
+<img src="img/icon.png" width="256" height="256" loading="lazy" alt="The Burglar Drop icon: the burglar with a big red bump on his head and piano keys for teeth">
+<div><h2>That was your last knife</h2><p>There’s a drawer full of them in the game.</p></div>
+<p class="go"><span class="pill" data-store>Coming soon for iPhone</span></p>
+</div>
+<dl class="facts">
+<div><dt>For iPhone</dt><dd>iOS 16 or later</dd></div>
+<div><dt>Six languages</dt><dd>English, French, German, Japanese, Simplified and Traditional Chinese</dd></div>
+<div><dt>No account</dt><dd>Play offline. Your progress stays on your iPhone.</dd></div>
+<div><dt>Full Version</dt><dd>The first few levels are open from the start. The Full Version opens the rest.</dd></div>
+</dl>
+</section>
+</main>
+<footer>
+<ul>
+<li><a href="../index.html">Support</a></li>
+<li><a href="../privacy-en.html">Privacy Policy</a></li>
+<li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
+</ul>
+<p>© 2026 Man Wang. Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+</footer>
+
+<script src="atlas.js"></script>
+<script src="play.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
