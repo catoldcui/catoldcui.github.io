@@ -3,21 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catold Games</title>
+<title>Mandy Games</title>
+<meta name="description" content="Mandy Games makes small independent games for iPhone and iPad: physics and chain-reaction puzzles, slapstick traps and an idle loom.">
 <style>
-  :root { color-scheme: light dark; }
-  body { font: 18px/1.8 -apple-system, system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1.25rem; }
+  :root { color-scheme: light dark; --bg:#fbf7f0; --card:#fff; --ink:#221d18; --dim:#6b6259; --line:#e8dfd2; --accent:#b4490f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16130f; --card:#221e18; --ink:#f3ede4; --dim:#b3a99c; --line:#363027; --accent:#ffa45c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  main { max-width:52rem; margin:0 auto; padding:3.5rem 1.25rem 2rem; }
+  h1 { margin:0 0 .5rem; font-size:2.4rem; letter-spacing:-.02em; }
+  .intro { margin:0; max-width:36rem; }
+  .zh { color:var(--dim); }
+  h2 { margin:2.5rem 0 1rem; font-size:1.15rem; }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:.9rem; grid-template-columns:repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); }
+  .game { display:flex; gap:1rem; height:100%; padding:1rem; background:var(--card); border:1px solid var(--line); border-radius:18px; color:inherit; text-decoration:none; }
+  .game:hover, .game:focus-visible { border-color:var(--accent); }
+  .game img { width:76px; height:76px; border-radius:17px; flex:none; }
+  .game h3 { margin:0; font-size:1.05rem; }
+  .game p { margin:.2rem 0 0; font-size:.92rem; }
+  .tag { display:block; margin-top:.4rem; font-size:.8rem; font-weight:600; color:var(--accent); }
+  footer { margin-top:2.5rem; padding-top:1.25rem; border-top:1px solid var(--line); font-size:.92rem; }
+  footer a { color:var(--accent); }
 </style>
 </head>
 <body>
-<h1>Catold Games</h1>
-<ul>
-  <li><a href="crashshot/game/">Crash Shot: Stunt Director</a></li>
-  <li><a href="downitgoes/">Down It Goes: Boom Puzzle</a></li>
-  <li><a href="drop-burst/tidepop/">Tidepop</a></li>
-  <li><a href="burglar-traps/game/">Burglar Trap</a></li>
-  <li><a href="burglar-drop/game/">Burglar Drop</a></li>
-  <li><a href="weavewhile/game/">Weavewhile</a></li>
-</ul>
+<main>
+  <header>
+    <h1>Mandy Games</h1>
+    <p class="intro">We make small independent games for iPhone and iPad: physics and chain-reaction puzzles, slapstick traps, and an idle loom. Each one is built around a single idea you can understand by trying it.</p>
+    <p class="intro zh" lang="zh-Hans">Mandy Games 做 iPhone 和 iPad 上的独立小游戏：物理和连锁解谜、闹剧式机关，还有一台挂机织布机。每款围绕一个上手就懂的点子。</p>
+  </header>
+
+  <h2>Games <span class="zh" lang="zh-Hans">游戏</span></h2>
+  <ul>
+    <li><a class="game" href="crashshot/game/">
+      <img src="crashshot/game/img/icon.jpg" alt="" width="76" height="76">
+      <div>
+        <h3>Crash Shot: Stunt Director</h3>
+        <p>Plan the crash, never touch the wheel. A physics puzzle on a movie set.</p>
+        <p class="zh" lang="zh-Hans">片场连环撞：摆好道具，喊开拍。</p>
+        <span class="tag">On the App Store</span>
+      </div>
+    </a></li>
+    <li><a class="game" href="downitgoes/">
+      <img src="downitgoes/img/icon.jpg" alt="" width="76" height="76">
+      <div>
+        <h3>Down It Goes: Boom Puzzle</h3>
+        <p>Call the fall, then hit BLAST. Take out the right columns.</p>
+        <p class="zh" lang="zh-Hans">定向爆破：让楼倒向你指定的方向。</p>
+        <span class="tag">On the App Store</span>
+      </div>
+    </a></li>
+    <li><a class="game" href="drop-burst/tidepop/">
+      <img src="drop-burst/tidepop/img/icon.jpg" alt="" width="76" height="76">
+      <div>
+        <h3>Tidepop: Roguelike Puzzle</h3>
+        <p>One tap, one chain reaction across the board.</p>
+        <p class="zh" lang="zh-Hans">点一滴水，看它一路连锁爆开。</p>
+        <span class="tag">On the App Store</span>
+      </div>
+    </a></li>
+    <li><a class="game" href="weavewhile/game/">
+      <img src="weavewhile/game/img/icon.jpg" alt="" width="76" height="76">
+      <div>
+        <h3>Weavewhile: Idle Weaving</h3>
+        <p>An idle game about a wooden loom, and it has an ending.</p>
+        <p class="zh" lang="zh-Hans">一台木织机的挂机游戏，有结局。</p>
+        <span class="tag">On the App Store</span>
+      </div>
+    </a></li>
+    <li><a class="game" href="burglar-traps/game/">
+      <img src="burglar-traps/game/img/icon.png" alt="" width="76" height="76">
+      <div>
+        <h3>Burglar Trap</h3>
+        <p>Set the traps, turn off the light and watch one clumsy burglar tumble.</p>
+        <p class="zh" lang="zh-Hans">今晚有贼：布好机关，关灯看戏。</p>
+        <span class="tag">Coming soon</span>
+      </div>
+    </a></li>
+    <li><a class="game" href="burglar-drop/game/">
+      <img src="burglar-drop/game/img/icon.png" alt="" width="76" height="76">
+      <div>
+        <h3>Burglar Drop</h3>
+        <p>Something heavy is hanging over a tiptoeing burglar. Cut the rope.</p>
+        <p class="zh" lang="zh-Hans">一刀砸贼：看准时机，割断绳子。</p>
+        <span class="tag">Coming soon</span>
+      </div>
+    </a></li>
+  </ul>
+
+  <footer>
+    <p>Say hello, report a bug or send an idea: <a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a><br>
+    <span class="zh" lang="zh-Hans">问题、建议、合作，都可以写信给我们。</span></p>
+  </footer>
+</main>
 </body>
 </html>
