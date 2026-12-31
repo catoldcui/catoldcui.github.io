@@ -3,65 +3,411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oh No, My Cake — Support</title>
+<title>Oh No, My Cake: Funny Puzzle</title>
+<meta name="description" content="He just wants to get his cake home. Put the comic panels in order and walk him there. Get it wrong and he makes the front page. A comic puzzle game, coming soon to iPhone and iPad.">
 <link rel="canonical" href="https://catoldcui.github.io/oh-no-my-cake/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffd23f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oh No, My Cake: Funny Puzzle">
+<meta property="og:description" content="Put the comic panels in order and get his cake home. Get it wrong and he makes the front page. Try episode 1 right on this page.">
+<meta property="og:url" content="https://catoldcui.github.io/oh-no-my-cake/">
+<meta property="og:image" content="https://catoldcui.github.io/oh-no-my-cake/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A man in a green sweater carrying a cherry cake, under the title Oh No, My Cake">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<script>
+// App Store: when the game is on sale, put its link here, e.g. 'https://apps.apple.com/app/id6851912577'.
+// Every "Coming soon" on the page then becomes a download button.
+const STORE = '';
+</script>
 <style>
-:root{color-scheme:light dark}
-body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif;background:#fff;color:#1b2733}
-main{max-width:46rem;margin:0 auto;padding:1rem 1.1rem 4rem}
-nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.7rem 0;border-bottom:1px solid #8884;font-size:.9rem}
-h1{font-size:1.6rem;line-height:1.3}h2{font-size:1.2rem;margin-top:2rem}h3{font-size:1.02rem;margin-top:1.4rem}
-a{color:#0a6ebd;overflow-wrap:anywhere}
-@media(prefers-color-scheme:dark){body{background:#101820;color:#dde6ee}a{color:#6cb8f0}}
+:root{--ink:#1d1a16;--paper:#fbf4e2;--sun:#ffd23f;--hot:#e8452c;--mint:#2f9e6e;--sky:#2f7fd0;
+--head:Impact,"Arial Black","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+--serif:"Times New Roman",Georgia,"Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);overflow-x:hidden;
+background:var(--sun) radial-gradient(circle,#0000001a 1.3px,transparent 1.6px) 0 0/11px 11px}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.sheet{max-width:1000px;margin:14px auto 0;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:0 16px 22px}
+@media(max-width:1040px){.sheet{margin:10px 10px 0;box-shadow:5px 5px 0 var(--ink)}}
+
+/* masthead */
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 0 6px;border-bottom:4px double var(--ink)}
+.mast .ear{font:600 .72rem/1.25 var(--body);text-transform:uppercase;letter-spacing:.04em}
+.mast .ear.r{text-align:right}
+.mast .name{margin:0;font:900 clamp(1.5rem,6.2vw,3.1rem)/1 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+:lang(zh-Hans) .mast .name{letter-spacing:.12em}
+@media(max-width:560px){.mast{grid-template-columns:1fr auto}.mast .ear{display:none}}
+.tongue{justify-self:end;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.tongue:active{transform:translate(2px,2px);box-shadow:none}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font:600 .74rem/1.4 var(--body);text-transform:uppercase;letter-spacing:.05em;padding:5px 0;border-bottom:1.5px solid var(--ink)}
+
+/* front page */
+.front{display:grid;gap:18px;padding-top:16px}
+@media(min-width:760px){.front{grid-template-columns:1.15fr 1fr;align-items:start}}
+.photo{margin:0;border:3px solid var(--ink);background:var(--sun);transform:rotate(-1deg)}
+.photo h1{margin:0}
+.photo figcaption{border-top:3px solid var(--ink);background:var(--paper);font:italic .82rem/1.4 var(--serif);padding:5px 8px}
+.kicker{display:inline-block;margin:0 0 8px;background:var(--hot);color:#fff;font:900 .9rem/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px 5px;transform:rotate(-2deg)}
+.headline{margin:0;font:900 clamp(1.9rem,7.4vw,3.2rem)/.98 var(--head);text-transform:uppercase;letter-spacing:.005em}
+:lang(zh-Hans) .headline{line-height:1.12;letter-spacing:.02em}
+.deck{font:1.12rem/1.45 var(--serif);margin:12px 0 0;border-left:5px solid var(--ink);padding-left:10px}
+.soon{display:inline-block;margin-top:14px;background:var(--ink);color:var(--sun);font:900 1rem/1.2 var(--head);letter-spacing:.03em;padding:9px 14px;transform:rotate(1deg);text-transform:uppercase}
+a.soon{text-decoration:none}
+
+/* episode 1 */
+.play{margin-top:24px;border:3px solid var(--ink);background:#fff;padding:12px 12px 14px;position:relative}
+.play h2{margin:0;font:900 clamp(1.25rem,4.6vw,1.7rem)/1.1 var(--head);text-transform:uppercase}
+.play .rule{margin:6px 0 0;font:1rem/1.45 var(--serif);background:var(--paper);border:1.5px dashed var(--ink);padding:6px 8px}
+.play .tip{margin:6px 0 10px;font-size:.9rem;font-weight:600}
+.sub{margin:10px 0 0;font:900 1.15rem/1.2 var(--head);color:var(--hot);text-transform:uppercase;letter-spacing:.02em}
+.clip{float:right;width:38%;max-width:170px;margin:12px 0 6px 12px;border:3px solid var(--ink);background:#fff;transform:rotate(2.5deg);box-shadow:3px 3px 0 var(--ink)}
+.clip figcaption{font:700 .72rem/1.25 var(--body);padding:4px 5px;border-top:2px solid var(--ink)}
+@media(max-width:560px){.clip{float:none;width:56%;max-width:210px;margin:14px auto 8px}}
+:lang(zh-Hans) .nh,:lang(zh-Hans) .clip figcaption,:lang(zh-Hans) .sub{word-break:keep-all;overflow-wrap:anywhere}
+.headline,.end h2,.play h2,.cols h3{text-wrap:balance}
+p{text-wrap:pretty}
+.strip{max-width:560px;list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.strip li{min-width:0;display:flex;flex-direction:column;align-items:center}
+.cell{all:unset;box-sizing:border-box;display:block;width:100%;border:3px solid var(--ink);background:var(--paper);cursor:grab;touch-action:none;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s}
+.cell img{width:100%;pointer-events:none;-webkit-user-drag:none}
+.cell.home{cursor:default;border-style:dashed}
+.cell.pick{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 0 4px var(--sun),4px 6px 0 var(--ink)}
+.cell.lift{z-index:5;cursor:grabbing;transition:none;box-shadow:6px 8px 0 #0006}
+.cell.hover{box-shadow:0 0 0 4px var(--sky)}
+.cell.on{box-shadow:0 0 0 4px var(--mint)}
+.cell.bad{box-shadow:0 0 0 4px var(--ink)}
+.cell.bad::after{content:"!";position:absolute;right:-8px;top:-10px;width:30px;height:30px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);font:900 1.1rem/24px var(--head);text-align:center;color:var(--ink)}
+.cap{font:700 .78rem/1.2 var(--body);text-align:center;margin-top:5px;overflow-wrap:anywhere}
+.look{height:46px;margin-top:4px;display:flex;flex-direction:column;align-items:center;font:600 .7rem/1.1 var(--body)}
+.look img{width:28px;height:28px}
+.look:empty{visibility:hidden}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.go{border:3px solid var(--ink);background:var(--hot);color:#fff;font:900 1.25rem/1 var(--head);padding:11px 26px 10px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.go[disabled]{opacity:.55;cursor:default}
+.link{border:0;background:none;text-decoration:underline;cursor:pointer;font-weight:600;padding:6px 2px}
+.found{margin-left:auto;font:600 .82rem/1.3 var(--body)}
+.found i{display:inline-block;width:11px;height:11px;border:2px solid var(--ink);border-radius:50%;margin-left:3px;vertical-align:-1px}
+.found i.on{background:var(--hot)}
+.found i.on.win{background:var(--mint)}
+
+/* the morning paper */
+.news{margin-top:14px;border:3px solid var(--ink);background:var(--paper);padding:10px;display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:4px 14px;align-items:start}
+.news[hidden]{display:none}
+.news .nm{grid-column:1/-1;margin:0 0 4px;border-bottom:3px double var(--ink);font:900 1.05rem/1.3 var(--serif);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px}
+.news .nm small{font:600 .7rem/1.9 var(--body);letter-spacing:.04em}
+.news .pic{border:2px solid var(--ink);background:#fff}
+.news .nh{margin:0;font:900 clamp(1.2rem,4.4vw,1.7rem)/1.05 var(--head);text-transform:uppercase}
+.news .nb{margin:6px 0 0;font:1rem/1.45 var(--serif)}
+.news .ni{margin:8px 0 0;font-size:.86rem;font-weight:600;background:var(--sun);display:inline-block;padding:2px 6px}
+.news.win .nh{color:var(--mint)}
+.news.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.92) rotate(-2deg);opacity:0}100%{transform:none;opacity:1}}
+.news{grid-template-columns:minmax(0,220px) 1fr}
+@media(max-width:520px){.news{grid-template-columns:1fr}.news .pic{width:72%;max-width:260px;justify-self:center}}
+
+/* how it works */
+.cols{margin-top:24px;display:grid;gap:14px;border-top:4px double var(--ink);padding-top:14px}
+@media(min-width:700px){.cols{grid-template-columns:repeat(3,1fr);gap:0}.cols section{padding:0 14px;border-left:1.5px solid var(--ink)}.cols section:first-child{border-left:0;padding-left:0}.cols section:last-child{padding-right:0}}
+.cols h3{margin:0 0 4px;font:900 1.15rem/1.1 var(--head);text-transform:uppercase}
+.cols p{margin:0;font:1rem/1.5 var(--serif)}
+.cols .faces{display:flex;gap:6px;margin-bottom:6px}
+.cols .faces img{width:56px;height:56px}
+.cols .faces img.pap{width:48px;height:64px}
+.facts{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts li{border:3px solid var(--ink);background:#fff;padding:8px;transform:rotate(-.6deg)}
+.facts li:nth-child(even){transform:rotate(.7deg)}
+.facts b{display:block;font:900 clamp(1.6rem,7vw,2.2rem)/1 var(--head)}
+.facts span{display:block;font:600 .8rem/1.3 var(--body);margin-top:3px}
+.end{margin-top:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:14px}
+.end img{width:84px}
+.end h2{margin:0;font:900 clamp(1.3rem,5vw,1.9rem)/1.05 var(--head);text-transform:uppercase;flex:1 1 200px}
+
+footer{max-width:1000px;margin:0 auto;padding:18px 14px 34px;font-size:.86rem}
+footer ul{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700}
+footer a{color:inherit;overflow-wrap:anywhere}
+footer p{margin:0;max-width:60em;text-wrap:balance}
+
+@media(prefers-color-scheme:dark){
+body{background:#17140f radial-gradient(circle,#ffd23f14 1.3px,transparent 1.6px) 0 0/11px 11px;color:#efe7d3}
+.sheet{box-shadow:8px 8px 0 #000}
+footer a{color:#ffd23f}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<nav><a href="privacy-en.html">Privacy Policy</a><a href="privacy-zh-Hans.html" lang="zh-Hans">隐私政策（简体中文）</a><a href="#zh" lang="zh-Hans">中文说明</a></nav>
-<h1>Oh No, My Cake</h1>
-<p><span lang="zh-Hans">倒霉喽</span> · A comic puzzle game for iPhone and iPad. Drag the panels into order, tap Go!, and see whether he gets his cake home.</p>
-<h2>Feedback and support</h2>
-<p>Questions, bug reports or ideas: <a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></p>
-<p>Tap the address to write to us from your mail app, or open Settings in the game and tap Contact Us. Please include your device model, iOS or iPadOS version, the game version (at the bottom of the game's Settings) and the level number. A screenshot helps.</p>
-<p>Privacy policy: <a href="privacy-en.html">English</a> · <a href="privacy-zh-Hans.html" lang="zh-Hans">简体中文</a></p>
+<main class="sheet">
+<header>
+<div class="mast">
+<p class="ear" data-zh="创刊号 · 内附第 1 话">First issue · Episode 1 inside</p>
+<p class="name" data-zh="倒霉日报">The Daily Oops</p>
+<button class="tongue" id="tongue" type="button" lang="zh-Hans">中文</button>
+</div>
+<div class="dateline"><span data-zh="漫画解谜 · iPhone 和 iPad">A comic puzzle for iPhone and iPad</span><span data-zh="100 话 · 45 种倒霉">100 episodes · 45 kinds of bad luck</span></div>
+</header>
 
-<h2>FAQ</h2>
-<p>Button names below are the ones in the English version of the game. To open Settings, tap the gear at the top right of the game screen.</p>
-<h3>How do I restore my Remove ads purchase?</h3>
-<p>Open Settings and tap Restore purchase. Until the device knows you own it, the button is just under the yellow Remove ads card at the top. Be online, and signed in to the App Store with the Apple Account you bought it with. After changing devices or reinstalling, open the game while online first: the purchase normally comes back by itself.</p>
-<h3>I bought Remove ads, but I still see ads.</h3>
-<p>Restore the purchase as described above. If the game says it found no purchase on this account and you bought it with a different Apple Account, switch to that one and try again. If it says the store can't be reached, check your connection and try again. If the purchase is still waiting for a parent to approve, the ads go away once they do. A refunded purchase brings the ads back. Still seeing ads? Email us.</p>
-<h3>An ad is due and I'm offline.</h3>
-<p>From level 3 on, there's an ad after every 3 levels you clear or 6 tries, whichever comes first. If one is due and your device has no network, the game shows "Go online to keep playing". Connect to Wi-Fi or mobile data and that page closes by itself. You don't need to restart the game. You can also tap Check again, or All levels to go back to the list. If your other apps are online but the game isn't, allow it to use the network in your device's settings.</p>
-<p>Levels 1 and 2 never ask for this. If you have bought Remove ads, no level does.</p>
-<h3>Where is my progress saved? Can I move it to a new device?</h3>
-<p>Your progress is saved on your device only. There is no account or cloud sync. Deleting the game deletes its save. A device backup (iCloud Backup or a computer backup) normally includes the save, so restoring your new device from that backup brings it along. Without a backup, the game starts from the beginning on the new device.</p>
-<h3>How do I turn off usage data?</h3>
-<p>Open Settings and switch Usage data off. The game deletes the events not yet sent and its random ID, and stops recording. This does not delete what was already sent. The <a href="privacy-en.html#usage-stats">privacy policy</a> says what is sent and how long it is kept.</p>
-<h3>I saw an ad that isn't OK.</h3>
-<p>Open Settings and tap Report an ad. A draft opens in your mail app with the game version, your system name, and the time and level of the last ad shown or attempted. Tell us what was in the ad, add a screenshot if you have one, and send it. If no draft opens, write to <a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a>.</p>
+<div class="front">
+<figure class="photo">
+<h1><img id="logo" src="img/logo-en.webp" data-zh-src="img/logo-zh.webp" width="960" height="453" alt="Oh No, My Cake" data-zh-alt="倒霉喽"></h1>
+<figcaption data-zh="图为当事人，出事前几秒。">Pictured: our man, moments before.</figcaption>
+</figure>
+<div>
+<p class="kicker" data-zh="号外">Breaking</p>
+<h2 class="headline" data-zh="男子端蛋糕回家，整条街都不答应">Man tries to carry cake home. Street has other plans.</h2>
+<p class="sub" data-zh="排好漫画格子，让他平安到家。">Line up the panels. Get him home.</p>
+<figure class="clip">
+<img src="img/bP-en.webp" data-zh-src="img/bP-zh.webp" width="480" height="480" alt="He slips on a banana peel in front of a fruit stall, cake on his head" data-zh-alt="他在水果摊前踩到香蕉皮摔倒，蛋糕扣在头上">
+<figcaption data-zh="昨日头条：经典一滑">Yesterday’s front page: Classic Slip</figcaption>
+</figure>
+<p class="deck" data-zh="他只想把蛋糕端回家。路上是什么顺序，由你来排漫画格子。排错了，他当场倒霉，明天就上头条。">He just wants to get his cake home. You decide what he runs into, and in what order, by lining up the comic panels. Get it wrong and he makes tomorrow’s front page.</p>
+<!-- App Store button goes here: the script turns every .soon into a link once STORE is set. -->
+<p class="soon" data-zh="即将登陆 iPhone 和 iPad">Coming soon to iPhone and iPad</p>
+</div>
+</div>
 
-<section id="zh" lang="zh-Hans">
-<h2>简体中文</h2>
-<p><strong>联系我们</strong>：<a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a>，也可以在游戏里打开「设置」，点「联系我们」。来信请写上设备型号、iOS 或 iPadOS 版本、游戏版本号（在游戏「设置」最下面）和第几话，有截图更好。</p>
-<p><strong>隐私政策</strong>：<a href="privacy-zh-Hans.html">简体中文</a> · <a href="privacy-en.html" lang="en">English</a></p>
-<p>下面说的「设置」，点游戏画面右上角的齿轮就能打开。</p>
-<h3>怎么恢复购买「去广告」？</h3>
-<p>打开「设置」，点「恢复购买」。这台设备还不知道你买过时，它就在最上面那张黄色的「去广告」牌子下面。请连着网，并确认 App Store 登录的是当初购买用的 Apple 账号。换了设备或重装过游戏的话，先连着网打开游戏，买过的一般会自己回来。</p>
-<h3>买了「去广告」，还是有广告怎么办？</h3>
-<p>照上面的办法恢复购买。如果游戏说这个账号下没有找到购买记录，而你是用别的 Apple 账号买的，换回那个账号再试。如果说连不上商店，看看网络再试。还在等家长批准的话，批准以后广告会自动去掉。退款以后，广告会回来。还是不行就写信给我们。</p>
-<h3>轮到放广告了，可是没有网怎么办？</h3>
-<p>从第 3 话起，每过 3 话或者试满 6 次，看哪个先到，会有一条广告。轮到广告时设备没有网，游戏会出现「连上网，接着玩」。连上 Wi-Fi 或移动数据，那一页会自己收起来，不用重开游戏。也可以点「再试一次」，或者点「回选关」。别的 App 能上网、只有这个游戏不行的话，去系统的「设置」里允许它用网络。</p>
-<p>第 1、2 话不会拦。买了「去广告」以后，哪一话都不会拦。</p>
-<h3>进度存在哪里？能带到新设备上吗？</h3>
-<p>进度只存在你的设备上，没有账号，也没有云同步。删除游戏会删除存档。设备备份（iCloud 云备份或电脑备份）一般会包含存档，用那份备份恢复新设备，进度就跟着过去。没有备份的话，新设备上从头开始。</p>
-<h3>怎么关掉使用统计？</h3>
-<p>打开「设置」，把「使用统计」关掉。游戏会删掉还没发出去的事件和随机编号，以后不再记。已经发出去的不会因此删掉。发什么、保存多久，见<a href="privacy-zh-Hans.html#usage-stats">隐私政策</a>。</p>
-<h3>看到不合适的广告怎么办？</h3>
-<p>打开「设置」，点「举报广告」。你的邮件应用会打开一封草稿，里面已经写好了游戏版本、系统名，以及上一条放出来或试着放的广告的时间和是第几话。写上广告里是什么，有截图更好，然后发出。草稿没打开的话，直接写信到 <a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a>。</p>
+<section class="play" aria-labelledby="t-play">
+<h2 id="t-play" data-zh="试试第 1 话：香蕉皮">Try episode 1: Banana peel</h2>
+<p class="rule" data-zh="胶水让他变黏，水坑让他变湿，黏着踩水坑就洗干净了。香蕉皮只放过黏的人，平常的家只要平常的他。">Glue makes him sticky. A puddle makes him wet, or washes the glue off. The banana peel only lets sticky people past. The normal house wants him normal.</p>
+<p class="tip" id="tip" data-zh="拖动格子换位置，或者先后点两格，家固定在最后。排好了按「出发」。">Drag a panel onto another to swap them, or tap two. Home always comes last. Then hit Go!</p>
+<ol class="strip" id="strip">
+<li><button class="cell" type="button" data-k="b"><img src="img/b-en.webp" data-zh-src="img/b-zh.webp" width="420" height="521" alt=""></button><span class="cap"></span><span class="look"></span></li>
+<li><button class="cell" type="button" data-k="G"><img src="img/G-en.webp" data-zh-src="img/G-zh.webp" width="420" height="521" alt=""></button><span class="cap"></span><span class="look"></span></li>
+<li><button class="cell" type="button" data-k="W"><img src="img/W.webp" width="420" height="521" alt=""></button><span class="cap"></span><span class="look"></span></li>
+<li><div class="cell home"><img src="img/home-en.webp" data-zh-src="img/home-zh.webp" width="420" height="521" alt=""></div><span class="cap" data-zh="平常的家">Normal house</span><span class="look"></span></li>
+</ol>
+<div class="ctl">
+<button class="go" id="go" type="button" data-zh="出发">Go!</button>
+<button class="link" id="reset" type="button" data-zh="摆回原样">Start over</button>
+<p class="found" id="found" aria-live="polite"></p>
+</div>
+<div class="news" id="news" role="status" hidden>
+<p class="nm"><span data-zh="倒霉日报">The Daily Oops</span><small data-zh="今日头条">Front page</small></p>
+<img class="pic" id="pic" src="img/bP-en.webp" width="480" height="480" alt="">
+<div><p class="nh" id="nh"></p><p class="nb" id="nb"></p><p class="ni" id="ni"></p></div>
+</div>
+<noscript><p data-zh="这里的小游戏要打开 JavaScript 才能玩。">This little game needs JavaScript.</p></noscript>
 </section>
 
-<p>© 2026 Man Wang</p>
+<div class="cols">
+<section>
+<div class="faces"><img src="img/look-S.webp" width="120" height="120" alt=""><img src="img/look-W.webp" width="120" height="120" alt=""></div>
+<h3 data-zh="每一格都会改变他">Every panel changes him</h3>
+<p data-zh="胶水让他变黏，蜂窝追得他跑，水坑把他淋湿。新样子盖掉旧样子，有几样还会互相抵消。">Glue makes him sticky. A beehive sends him running. A puddle soaks him. A new look replaces the old one, and some cancel each other out.</p>
+</section>
+<section>
+<div class="faces"><img src="img/look-P.webp" width="120" height="120" alt=""></div>
+<h3 data-zh="麻烦都挑样子">Trouble is picky</h3>
+<p data-zh="香蕉皮要黏，狗要跑，火堆要湿，小偷要臭。对上了就平安过去，家门口也有自己的要求。">Banana peels want him sticky, dogs want him running, fire wants him wet, thieves want him smelly. Match them and he gets past. Even the front door has demands.</p>
+</section>
+<section>
+<div class="faces"><img class="pap" src="img/pap.webp" width="200" height="267" alt=""></div>
+<h3 data-zh="对不上，就上头条">Get it wrong, make the news</h3>
+<p data-zh="对不上当场倒霉，狗仔拍下来，登上《倒霉日报》头条。一共 45 种倒霉，每种都收进剪报册。">Mismatch and it’s bad luck on the spot. The paparazzi get the shot and it’s on the front page of The Daily Oops. There are 45 kinds of bad luck to collect.</p>
+</section>
+</div>
+
+<ul class="facts">
+<li><b>100</b><span data-zh="话，每话只有一种排法能过">episodes, each with exactly one winning order</span></li>
+<li><b>45</b><span data-zh="种倒霉，张张上头条">kinds of bad luck, every one a front page</span></li>
+<li><b>0</b><span data-zh="计时器，慢慢想">timers. Take your time</span></li>
+</ul>
+
+<div class="end">
+<img src="img/cake.webp" width="220" height="220" alt="">
+<h2 data-zh="这块蛋糕，就靠你了">This cake is counting on you</h2>
+<p class="soon" data-zh="即将登陆 iPhone 和 iPad">Coming soon to iPhone and iPad</p>
+</div>
 </main>
+
+<footer>
+<ul>
+<li><a href="support" data-zh="支持" data-zh-href="support#zh">Support</a></li>
+<li><a href="privacy-en.html" data-zh="隐私政策" data-zh-href="privacy-zh-Hans.html">Privacy Policy</a></li>
+<li><a href="mailto:mandy159inc@gmail.com">mandy159inc@gmail.com</a></li>
+</ul>
+<p data-zh="© 2026 Man Wang。Apple、iPhone、iPad 是 Apple Inc. 在美国和其他国家及地区注册的商标，App Store 是 Apple Inc. 的服务标记。">© 2026 Man Wang. Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+let zh=false;
+const T=(en,cn)=>zh?cn:en;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- episode 1, same rules as the game: glue -> sticky; puddle -> wet, but sticky + puddle -> normal;
+   the banana peel wants him sticky; the normal house wants him normal ---- */
+const NAME={b:['Banana peel','香蕉皮'],G:['Glue','胶水'],W:['Puddle','水坑']};
+const LOOK={P:['Normal','平常'],S:['Sticky','黏'],W:['Wet','湿']};
+const END={
+bP:['Classic Slip','经典一滑','He stepped on the banana peel with nothing on his shoes. Feet up, cake down.','他鞋底什么都没沾就踩上了香蕉皮。脚朝天，蛋糕落地。','Banana peels want him sticky.','香蕉皮要黏。'],
+bW:['Human Curling','人肉冰壶','Wet shoes on a banana peel. He slid off down the street like a curling stone.','湿鞋踩香蕉皮，一路滑出去，像个冰壶。','Banana peels want him sticky, not wet.','香蕉皮要黏，不要湿。'],
+hS:['Took the Door','把门带走了','Still sticky when he got home. He took the door with him.','到家时手还是黏的，把门整扇带走了。','The normal house wants him normal. Glue first, then a puddle, washes him clean.','平常的家要他平常。先沾胶水、再踩水坑，就洗干净了。'],
+win:['Safe at home','平安到家','No news today. He made it home and the cake is fine. That was episode 1. There are 99 more.','今天没有新闻：他到家了，蛋糕也好好的。这是第 1 话，后面还有 99 话。','','']};
+const ENDS=['bP','bW','hS','win'];
+const strip=$('strip'),go=$('go'),news=$('news'),seen=new Set();
+const cells=()=>[...strip.querySelectorAll('button.cell')];
+let busy=false,pick=null,timers=[],last=null;
+
+function walk(order){
+  let s='P';const steps=[];
+  for(const k of order){
+    if(k=='G')s='S';
+    else if(k=='W')s=s=='S'?'P':'W';
+    else if(s!='S'){steps.push(s);return{steps,end:s=='W'?'bW':'bP'}}
+    steps.push(s);
+  }
+  steps.push(s);
+  return{steps,end:s=='P'?'win':'hS'}; // with these three panels he can only reach home normal or sticky
+}
+function label(){
+  strip.querySelectorAll('li').forEach((li,i)=>{
+    const c=li.querySelector('.cell'),k=c.dataset.k;
+    if(!k)return;
+    li.querySelector('.cap').textContent=T(...NAME[k]);
+    c.setAttribute('aria-label',T('Panel '+(i+1)+' of 3: '+NAME[k][0],'第 '+(i+1)+' 格，共 3 格：'+NAME[k][1])+(c==pick?T(', picked',' ，已选中'):''));
+  });
+}
+function clear(){
+  timers.forEach(clearTimeout);timers=[];busy=false;go.disabled=false;
+  all('.cell',c=>c.classList.remove('on','bad'));
+  all('.look',l=>l.textContent='');
+  news.hidden=true;
+}
+function swap(a,b){
+  if(a==b)return;
+  const la=a.parentNode,lb=b.parentNode,t=document.createElement('li');
+  strip.replaceChild(t,la);strip.replaceChild(la,lb);strip.replaceChild(lb,t);
+  clear();label();
+}
+function setPick(c){
+  if(pick)pick.classList.remove('pick');
+  pick=c;if(c)c.classList.add('pick');
+  label();
+}
+function tapped(c){
+  if(busy)return;
+  if(!pick){clear();setPick(c);return}
+  const p=pick;setPick(null);swap(p,c);c.focus();
+}
+function showLook(i,s){
+  const l=strip.children[i].querySelector('.look');
+  l.innerHTML='<img src="img/look-'+s+'.webp" width="120" height="120" alt=""><span>'+T(...LOOK[s])+'</span>';
+}
+function result(end){
+  const e=END[end];last=end;seen.add(end);
+  news.classList.toggle('win',end=='win');
+  const pic=$('pic');
+  if(end=='win'){pic.src='img/cake.webp';pic.alt=T('The cherry cake, safe and sound','完好的樱桃蛋糕')}
+  else{pic.src=end=='bW'?'img/bW.webp':'img/'+end+(zh?'-zh':'-en')+'.webp';pic.alt=T(e[0],e[1])}
+  $('nh').textContent=end=='win'?T(e[0],e[1]):T('Front page: ','今日头条：')+T(e[0],e[1]);
+  $('nb').textContent=T(e[2],e[3]);
+  const hint=T(e[4],e[5]);$('ni').textContent=hint;$('ni').hidden=!hint;
+  news.hidden=false;news.classList.remove('pop');void news.offsetWidth;news.classList.add('pop');
+  found();
+}
+function found(){
+  $('found').innerHTML=T('Endings found: ','结局看过：')+seen.size+'/4'+ENDS.map(k=>'<i class="'+(seen.has(k)?'on':'')+(k=='win'?' win':'')+'"></i>').join('');
+}
+go.addEventListener('click',()=>{
+  if(busy)return;
+  setPick(null);clear();
+  const list=[...strip.querySelectorAll('.cell')],order=cells().map(c=>c.dataset.k),r=walk(order);
+  busy=true;go.disabled=true;
+  const gap=calm.matches?0:650;
+  r.steps.forEach((s,i)=>timers.push(setTimeout(()=>{
+    list[i].classList.add('on');showLook(i,s);
+    if(i==r.steps.length-1){
+      if(r.end!='win'){list[i].classList.remove('on');list[i].classList.add('bad')}
+      result(r.end);busy=false;go.disabled=false;
+    }
+  },gap*(i+1))));
+});
+$('reset').addEventListener('click',()=>{
+  setPick(null);
+  ['b','G','W'].forEach(k=>strip.insertBefore(strip.querySelector('[data-k="'+k+'"]').parentNode,strip.lastElementChild));
+  clear();label();
+});
+
+/* drag one panel onto another; a press without a move is a tap */
+let drag=null;
+strip.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('button.cell');
+  if(!c||busy||e.button>0)return;
+  drag={c,x:e.clientX,y:e.clientY,moved:false,over:null};
+  c.setPointerCapture(e.pointerId);
+});
+strip.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+  if(!drag.moved){drag.moved=true;setPick(null);clear();drag.c.classList.add('lift')}
+  drag.c.style.transform='translate('+dx+'px,'+dy+'px) rotate(-3deg)';
+  drag.c.style.visibility='hidden';
+  const t=document.elementFromPoint(e.clientX,e.clientY);
+  drag.c.style.visibility='';
+  const o=t&&t.closest&&t.closest('button.cell');
+  if(drag.over&&drag.over!=o)drag.over.classList.remove('hover');
+  drag.over=o&&o!=drag.c?o:null;
+  if(drag.over)drag.over.classList.add('hover');
+});
+function drop(){
+  if(!drag)return;
+  const d=drag;drag=null;
+  d.c.classList.remove('lift');d.c.style.transform='';
+  if(d.over){d.over.classList.remove('hover');swap(d.c,d.over)}
+  d.c.dataset.dragged=d.moved?'1':'';
+}
+strip.addEventListener('pointerup',drop);
+strip.addEventListener('pointercancel',drop);
+strip.addEventListener('click',e=>{
+  const c=e.target.closest('button.cell');
+  if(!c)return;
+  if(c.dataset.dragged){c.dataset.dragged='';return}
+  tapped(c);
+});
+/* keyboard: arrows move the focused panel */
+strip.addEventListener('keydown',e=>{
+  const c=e.target.closest('button.cell');
+  if(!c||busy||(e.key!='ArrowLeft'&&e.key!='ArrowRight'))return;
+  const cs=cells(),i=cs.indexOf(c),j=i+(e.key=='ArrowLeft'?-1:1);
+  if(j<0||j>=cs.length)return;
+  e.preventDefault();setPick(null);swap(c,cs[j]);c.focus();
+});
+
+/* ---- two languages: English in the page, Chinese in data-zh ---- */
+all('[data-zh]',e=>{e.dataset.en=e.textContent});
+all('[data-zh-href]',e=>{e.dataset.enHref=e.getAttribute('href')});
+all('[data-zh-src]',e=>{e.dataset.enSrc=e.getAttribute('src')});
+all('[data-zh-alt]',e=>{e.dataset.enAlt=e.alt});
+function lang(to){
+  zh=to;document.documentElement.lang=zh?'zh-Hans':'en';
+  document.title=zh?'倒霉喽：搞笑漫画解谜':'Oh No, My Cake: Funny Puzzle';
+  all('[data-zh]',e=>{e.textContent=zh?e.dataset.zh:e.dataset.en});
+  all('[data-zh-href]',e=>{e.setAttribute('href',zh?e.dataset.zhHref:e.dataset.enHref)});
+  all('[data-zh-src]',e=>{e.src=zh?e.dataset.zhSrc:e.dataset.enSrc});
+  all('[data-zh-alt]',e=>{e.alt=zh?e.dataset.zhAlt:e.dataset.enAlt});
+  $('tongue').textContent=zh?'English':'中文';$('tongue').lang=zh?'en':'zh-Hans';
+  label();found();
+  strip.querySelectorAll('.look').forEach((l,i)=>{const s=l.querySelector('img');if(s)showLook(i,s.src.match(/look-(\w)/)[1])});
+  if(!news.hidden&&last)result(last);
+}
+$('tongue').addEventListener('click',()=>lang(!zh));
+if(STORE)all('.soon',e=>{const a=document.createElement('a');a.className='soon';a.href=STORE;a.rel='noopener';a.dataset.zh='在 App Store 下载倒霉喽';a.dataset.en=a.textContent='Get Oh No, My Cake on the App Store';e.replaceWith(a)});
+lang(location.hash=='#zh'||location.hash!='#en'&&/^zh/i.test(navigator.language||''));
+}
+</script>
 </body>
 </html>
